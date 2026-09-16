@@ -10,15 +10,16 @@ import { getPortfolioProject, portfolioProjects } from "@/lib/portfolio";
 import { siteConfig } from "@/lib/site-config";
 
 type Props = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 export function generateStaticParams() {
   return portfolioProjects.map((project) => ({ slug: project.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const project = getPortfolioProject(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getPortfolioProject(slug);
   if (!project) return { title: "Project Not Found" };
 
   return {
@@ -64,8 +65,9 @@ function CaseStudyJsonLd({ project }: { project: ReturnType<typeof getPortfolioP
   );
 }
 
-export default function PortfolioCaseStudyPage({ params }: Props) {
-  const project = getPortfolioProject(params.slug);
+export default async function PortfolioCaseStudyPage({ params }: Props) {
+  const { slug } = await params;
+  const project = getPortfolioProject(slug);
 
   if (!project) {
     notFound();

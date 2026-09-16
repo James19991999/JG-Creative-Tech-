@@ -8,8 +8,9 @@ export function generateStaticParams() {
   return portfolioProjects.map((project) => ({ slug: project.slug }));
 }
 
-export default function Image({ params }: { params: { slug: string } }) {
-  const project = getPortfolioProject(params.slug);
+export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const project = getPortfolioProject(slug);
 
   return renderOgImage({
     kicker: project?.category?.toUpperCase() ?? "PORTFOLIO",

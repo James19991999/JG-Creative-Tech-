@@ -8,8 +8,9 @@ export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
 }
 
-export default function Image({ params }: { params: { slug: string } }) {
-  const post = getPostBySlug(params.slug);
+export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
 
   return renderOgImage({
     kicker: post?.category?.toUpperCase() ?? "INSIGHTS",
