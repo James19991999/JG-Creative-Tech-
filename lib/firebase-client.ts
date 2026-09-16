@@ -37,7 +37,14 @@ function getClientApp(): FirebaseApp | null {
     appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
   };
 
-  if (!config.apiKey || !config.projectId || !config.appId) {
+  if (!config.apiKey || !config.authDomain || !config.projectId || !config.appId) {
+    // authDomain matters here, not just apiKey/projectId/appId: it's
+    // used internally by several auth flows (action links, some
+    // redirect-based operations), and its absence can produce a
+    // working-looking config that still fails in ways that are hard
+    // to trace back to a missing env var. Catching it here means a
+    // clear "portal not configured" state instead of a cryptic
+    // Firebase SDK error surfacing from deep inside a sign-in attempt.
     app = null;
     return app;
   }

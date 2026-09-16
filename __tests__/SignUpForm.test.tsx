@@ -88,8 +88,8 @@ describe("SignUpForm", () => {
     expect(mockedPush).not.toHaveBeenCalled();
   });
 
-  it("falls back to a generic error message for an unrecognized failure", async () => {
-    const signUp = jest.fn().mockRejectedValue({ code: "auth/network-request-failed" });
+  it("gives a specific, actionable message for a real Firebase setup issue (unauthorized domain)", async () => {
+    const signUp = jest.fn().mockRejectedValue({ code: "auth/unauthorized-domain" });
     mockedUseAuth.mockReturnValue({ signUp, configured: true });
     const user = userEvent.setup();
     render(<SignUpForm />);
@@ -100,8 +100,33 @@ describe("SignUpForm", () => {
     await user.type(screen.getByLabelText("Confirm password"), "a-strong-password");
     await user.click(screen.getByRole("button", { name: /create account/i }));
 
+    // This is exactly the kind of error a generic "please try again"
+    // message would hide - it has a real, specific fix (add the
+    // domain in Firebase Console), and that fix should be visible
+    // directly in the UI, since there's no server log to check for a
+    // client-side Firebase Auth error.
     expect(
-      await screen.findByText(/couldn.t create your account/i)
+      await screen.findByText(/authorized domains/i)
+    ).toBeInTheDocument();
+  });
+
+  it("still shows a code-specific fallback (not a fully generic one) for a genuinely unrecognized error code", async () => {
+    const signUp = jest.fn().mockRejectedValue({ code: "auth/some-future-error-code" });
+    mockedUseAuth.mockReturnValue({ signUp, configured: true });
+    const user = userEvent.setup();
+    render(<SignUpForm />);
+
+    await user.type(screen.getByLabelText("Full name"), "Jane Doe");
+    await user.type(screen.getByLabelText("Email"), "jane@example.com");
+    await user.type(screen.getByLabelText("Password"), "a-strong-password");
+    await user.type(screen.getByLabelText("Confirm password"), "a-strong-password");
+    await user.click(screen.getByRole("button", { name: /create account/i }));
+
+    // Even for a code with no specific mapping yet, the raw code
+    // itself should still reach the UI - it's a real, searchable
+    // starting point, unlike a message with no information in it.
+    expect(
+      await screen.findByText(/auth\/some-future-error-code/)
     ).toBeInTheDocument();
   });
 });

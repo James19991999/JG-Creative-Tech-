@@ -3,26 +3,17 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useClientPortalAuth } from "@/components/client-portal/AuthProvider";
+import {
+  FIREBASE_AUTH_ERROR_MESSAGES,
+  getFirebaseErrorCode,
+} from "@/lib/client-portal/firebase-auth-errors";
 
 type State = "idle" | "submitting" | "error";
 
-const FIREBASE_ERROR_MESSAGES: Record<string, string> = {
-  "auth/invalid-credential": "That email or password isn't right.",
-  "auth/invalid-email": "That doesn't look like a valid email address.",
-  "auth/too-many-requests":
-    "Too many attempts. Please wait a moment and try again.",
-  "auth/user-disabled": "This account has been disabled.",
-};
-
 function friendlyAuthError(error: unknown): string {
-  if (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    typeof (error as { code: unknown }).code === "string"
-  ) {
-    const code = (error as { code: string }).code;
-    return FIREBASE_ERROR_MESSAGES[code] ?? "Sign-in failed. Please try again.";
+  const code = getFirebaseErrorCode(error);
+  if (code) {
+    return FIREBASE_AUTH_ERROR_MESSAGES[code] ?? `Sign-in failed (${code}). Please try again.`;
   }
   return "Sign-in failed. Please try again.";
 }

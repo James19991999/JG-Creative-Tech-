@@ -3,27 +3,34 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useClientPortalAuth } from "@/components/client-portal/AuthProvider";
+import {
+  FIREBASE_AUTH_ERROR_MESSAGES,
+  getFirebaseErrorCode,
+} from "@/lib/client-portal/firebase-auth-errors";
 
 type State = "idle" | "submitting" | "error";
 
-const FIREBASE_ERROR_MESSAGES: Record<string, string> = {
-  "auth/invalid-email": "That doesn't look like a valid email address.",
-  "auth/too-many-requests": "Too many attempts. Please wait a moment and try again.",
-  "auth/weak-password": "Please choose a stronger password.",
-};
-
+/**
+ * Checks for a recognized Firebase error code FIRST, falling back to
+ * a plain thrown Error's own .message only when there isn't one. This
+ * order matters: Firebase's own FirebaseError class also extends the
+ * native Error class, so an `error instanceof Error` check alone
+ * matches Firebase errors too - checking that before the .code lookup
+ * would mean Firebase's raw, often cryptic message (e.g. "Firebase:
+ * Error (auth/unauthorized-domain).") always wins over the specific,
+ * actionable mapped messages below, no matter how complete that
+ * mapping is. The .message fallback exists for a different case: the
+ * plain Error objects AuthProvider.signUp() throws for a server-side
+ * failure (e.g. "An account with that email already exists..."),
+ * which never have a recognized Firebase code at all.
+ */
 function friendlyError(error: unknown): string {
+  const code = getFirebaseErrorCode(error);
+  if (code) {
+    return FIREBASE_AUTH_ERROR_MESSAGES[code] ?? `Couldn't create your account (${code}). Please try again.`;
+  }
   if (error instanceof Error && error.message) {
     return error.message;
-  }
-  if (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    typeof (error as { code: unknown }).code === "string"
-  ) {
-    const code = (error as { code: string }).code;
-    return FIREBASE_ERROR_MESSAGES[code] ?? "Couldn't create your account. Please try again.";
   }
   return "Couldn't create your account. Please try again.";
 }
