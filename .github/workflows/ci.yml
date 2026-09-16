@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Lint, test, and build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run test suite
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+        # No secrets configured here on purpose: every optional
+        # integration in this codebase (Firebase, IntaSend, Resend,
+        # Anthropic, GA4, the invoice-reminder cron) is designed to
+        # degrade to a clear "not configured" response rather than
+        # crash the build or the app when its env vars are missing -
+        # this workflow verifies that's still actually true on every
+        # push, the same way it's been verified by hand throughout
+        # this project's development. If a future change accidentally
+        # makes any of these hard-require a real credential to build,
+        # this step is what catches it.

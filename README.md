@@ -687,6 +687,22 @@ Firebase is set up at all.
 | `anthropic-client.test.ts`, `system-prompt.test.ts`, `chat-route.test.ts`, `ChatWidget.test.tsx` | The `x-api-key` auth header specifically (not `Authorization`, the easy mistake for this one API), the system prompt containing its real constraints (never inventing a price, never claiming to book anything), the chat route's higher-than-default rate limit and conversation-length/message-length caps, and the widget's actual open/close/send/error/new-conversation behavior including Escape-to-close |
 | `client-portal-signup-route.test.ts`, `SignUpForm.test.tsx` | Email/password validation, the 409 on a duplicate email, the profile document being created with the "pending review" flag, the owner notification firing (and the request still succeeding if that email fails to send), password-confirmation mismatch never reaching the server, and the form surfacing the server's real error message rather than a generic one |
 
+### Continuous Integration
+
+`.github/workflows/ci.yml` runs on every push and pull request to
+`main`: install, lint, the full test suite, then a production build -
+in that order, so a lint or test failure is caught before spending
+time on the build. No secrets are configured for this workflow, on
+purpose: every optional integration in this codebase (Firebase,
+IntaSend, Resend, Anthropic, GA4, the invoice-reminder cron) is
+designed to degrade to a clear "not configured" response rather than
+crash the build when its env vars are missing - this workflow verifies
+that's still true on every push, the same way it's been verified by
+hand throughout this project's development. If a future change
+accidentally makes any of these hard-require a real credential just to
+build, this is what catches it, automatically, before it reaches
+`main`.
+
 ---
 
 ## 8. Accessibility
