@@ -224,7 +224,11 @@ export function ClientPortalDashboard() {
     setPayingInvoiceId(invoiceId);
     try {
       const url = await startInvoicePayment(user, invoiceId);
-      window.location.href = url;
+      // Only ever navigate to an https checkout page - never javascript:/data:.
+      if (new URL(url).protocol !== "https:") {
+        throw new ClientPortalActionError("Received an invalid payment link.");
+      }
+      window.location.assign(url);
     } catch (err) {
       setPaymentError(
         err instanceof ClientPortalActionError

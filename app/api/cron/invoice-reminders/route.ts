@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { safeEqual } from "@/lib/request-security";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase-admin";
 import { getEmailConfig, sendEmailBestEffort } from "@/lib/email/resend-client";
 import {
@@ -64,7 +65,7 @@ export async function GET(request: Request) {
   }
 
   const authHeader = request.headers.get("authorization");
-  if (authHeader !== `Bearer ${cronSecret}`) {
+  if (!safeEqual(authHeader, `Bearer ${cronSecret}`)) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 

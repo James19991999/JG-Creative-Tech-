@@ -1,3 +1,4 @@
+import { getClientIp, isSameOriginRequest } from "@/lib/request-security";
 import { NextResponse } from "next/server";
 import { isRateLimited } from "@/lib/rate-limit";
 import {
@@ -32,8 +33,11 @@ const MAX_CONVERSATION_LENGTH = 20; // messages, not characters - bounds cost pe
  * attach history to.
  */
 export async function POST(request: Request) {
-  const forwardedFor = request.headers.get("x-forwarded-for");
-  const ip = forwardedFor?.split(",")[0]?.trim() ?? "unknown";
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: "Cross-origin requests are not allowed." }, { status: 403 });
+  }
+
+  const ip = getClientIp(request);
 
   if (isRateLimited(`chat:${ip}`, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS)) {
     return NextResponse.json(

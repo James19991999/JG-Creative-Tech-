@@ -32,6 +32,16 @@ function escapeHtml(text: string): string {
 }
 
 /**
+ * Only plain web/mail/relative/anchor links are allowed in rendered markdown.
+ * Anything else - notably javascript: and data: URLs, which survive HTML
+ * escaping because they contain no special characters - is dropped to its
+ * visible text so a post can never ship a script-executing link.
+ */
+function isSafeLinkUrl(url: string): boolean {
+  return /^(https?:\/\/|mailto:|\/(?!\/)|#)/i.test(url.trim());
+}
+
+/**
  * Renders inline markdown (bold, italic, inline code, links) within a
  * single line of already-escaped text. Order matters: bold (**) is
  * matched before italic (*) so a bold run's asterisks aren't
@@ -42,7 +52,9 @@ function renderInline(escaped: string): string {
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, "<em>$1</em>")
     .replace(/`(.+?)`/g, "<code>$1</code>")
-    .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>');
+    .replace(/\[(.+?)\]\((.+?)\)/g, (_match, text: string, url: string) =>
+      isSafeLinkUrl(url) ? `<a href="${url}">${text}</a>` : text
+    );
 }
 
 /**

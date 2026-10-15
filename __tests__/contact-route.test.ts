@@ -93,4 +93,15 @@ describe("POST /api/contact - email integration", () => {
     expect(res.status).toBe(422);
     expect(mockedSendEmail).not.toHaveBeenCalled();
   });
+
+  it("rejects cross-site browser requests with 403 (CSRF guard)", async () => {
+    const res = await POST(
+      new Request("https://jg.example/api/contact", {
+        method: "POST",
+        headers: { host: "jg.example", origin: "https://evil.example", "content-type": "application/json" },
+        body: JSON.stringify({ name: "x" }),
+      })
+    );
+    expect(res.status).toBe(403);
+  });
 });

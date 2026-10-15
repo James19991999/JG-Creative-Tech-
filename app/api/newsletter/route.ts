@@ -1,3 +1,4 @@
+import { getClientIp, isSameOriginRequest } from "@/lib/request-security";
 import { NextResponse } from "next/server";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { isRateLimited } from "@/lib/rate-limit";
@@ -17,8 +18,11 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  * independent of whether the Firestore write succeeds.
  */
 export async function POST(request: Request) {
-  const forwardedFor = request.headers.get("x-forwarded-for");
-  const ip = forwardedFor?.split(",")[0]?.trim() ?? "unknown";
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: "Cross-origin requests are not allowed." }, { status: 403 });
+  }
+
+  const ip = getClientIp(request);
 
   if (isRateLimited(`newsletter:${ip}`)) {
     return NextResponse.json(

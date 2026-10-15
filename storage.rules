@@ -11,7 +11,13 @@ service firebase.storage {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if request.auth != null
         && request.auth.uid == uid
-        && request.resource.size < 20 * 1024 * 1024; // 20MB cap, matches lib/client-portal/actions.ts
+        && request.resource.size < 20 * 1024 * 1024 // 20MB cap, matches lib/client-portal/actions.ts
+        // Passive document/image types only (mirrors ALLOWED_UPLOAD_TYPES in
+        // lib/client-portal/actions.ts). No HTML/SVG/JS/executables, so a
+        // stored file can never run as active content when opened.
+        && request.resource.contentType.matches(
+          'application/pdf|image/(png|jpeg|webp|gif)|text/(plain|csv)|application/zip|application/msword|application/vnd\\.ms-(excel|powerpoint)|application/vnd\\.openxmlformats-officedocument\\.(wordprocessingml\\.document|spreadsheetml\\.sheet|presentationml\\.presentation)'
+        );
       allow delete: if false; // deletions are an admin-only operation via the Admin SDK
     }
 

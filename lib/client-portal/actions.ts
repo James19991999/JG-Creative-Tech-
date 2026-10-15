@@ -16,6 +16,40 @@ import { getFirebaseDb, getFirebaseStorage } from "@/lib/firebase-client";
 
 const MAX_UPLOAD_BYTES = 20 * 1024 * 1024; // 20MB
 
+/**
+ * File types a client may upload. Mirrored in storage.rules, which is the
+ * real enforcement - this list only gives a fast, friendly failure. Active
+ * content (HTML, SVG, scripts, executables) is deliberately excluded so an
+ * uploaded file can never run in a browser when someone opens it.
+ */
+export const ALLOWED_UPLOAD_TYPES = [
+  "application/pdf",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "text/plain",
+  "text/csv",
+  "application/zip",
+  "application/msword",
+  "application/vnd.ms-excel",
+  "application/vnd.ms-powerpoint",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+] as const;
+
+/** Keeps only safe characters so a file name can never alter the storage path. */
+export function sanitizeFileName(name: string): string {
+  const cleaned = name
+    .replace(/[\\/]+/g, "_")
+    .replace(/[^\w.\- ()]+/g, "_")
+    .replace(/^\.+/, "")
+    .trim()
+    .slice(0, 120);
+  return cleaned || "file";
+}
+
 export class ClientPortalActionError extends Error {}
 
 /**
@@ -32,19 +66,26 @@ export async function uploadClientDocument(uid: string, file: File): Promise<voi
     );
   }
 
+  if (!(ALLOWED_UPLOAD_TYPES as readonly string[]).includes(file.type)) {
+    throw new ClientPortalActionError(
+      "That file type isn't supported. Upload a PDF, image, Office document, text/CSV or ZIP file."
+    );
+  }
+
   const storage = getFirebaseStorage();
   const db = getFirebaseDb();
   if (!storage || !db) {
     throw new ClientPortalActionError("Portal is not configured.");
   }
 
-  const storagePath = `clients/${uid}/documents/${Date.now()}-${file.name}`;
+  const safeName = sanitizeFileName(file.name);
+  const storagePath = `clients/${uid}/documents/${Date.now()}-${safeName}`;
   const storageRef = ref(storage, storagePath);
 
   await uploadBytes(storageRef, file, { contentType: file.type });
 
   await addDoc(collection(db, "clients", uid, "documents"), {
-    name: file.name,
+    name: safeName,
     storagePath,
     contentType: file.type || "application/octet-stream",
     sizeBytes: file.size,

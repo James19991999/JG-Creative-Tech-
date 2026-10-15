@@ -1,3 +1,4 @@
+import { getClientIp } from "@/lib/request-security";
 import { NextResponse } from "next/server";
 import { getAdminAuth, getAdminDb } from "@/lib/firebase-admin";
 import { createCheckout, getIntaSendConfig } from "@/lib/billing/intasend-client";
@@ -21,8 +22,7 @@ import { isRateLimited } from "@/lib/rate-limit";
  * payment actually completed.
  */
 export async function POST(request: Request) {
-  const forwardedFor = request.headers.get("x-forwarded-for");
-  const ip = forwardedFor?.split(",")[0]?.trim() ?? "unknown";
+  const ip = getClientIp(request);
 
   if (isRateLimited(`intasend-checkout:${ip}`)) {
     return NextResponse.json(

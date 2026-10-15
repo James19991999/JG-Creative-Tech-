@@ -27,6 +27,12 @@ service cloud.firestore {
         allow create: if request.auth != null
           && request.auth.uid == uid
           && request.resource.data.uploadedBy == "client"
+          && request.resource.data.name is string
+          && request.resource.data.name.size() <= 255
+          && request.resource.data.sizeBytes is number
+          && request.resource.data.sizeBytes <= 20 * 1024 * 1024
+          && request.resource.data.storagePath is string
+          && request.resource.data.storagePath.matches('clients/' + uid + '/documents/.*')
           && request.resource.data.keys().hasOnly([
             "name", "storagePath", "contentType", "sizeBytes",
             "uploadedAt", "uploadedBy", "visibility"

@@ -1,3 +1,4 @@
+import { safeJsonLd } from "@/lib/json-ld";
 import { siteConfig } from "@/lib/site-config";
 
 /**
@@ -27,7 +28,7 @@ export function JsonLd() {
     <script
       type="application/ld+json"
       // eslint-disable-next-line react/no-danger
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: safeJsonLd(data) }}
     />
   );
 }
