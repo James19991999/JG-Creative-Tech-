@@ -9,6 +9,7 @@ import {
 } from "react";
 import {
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut as firebaseSignOut,
   type User,
@@ -21,6 +22,7 @@ type AuthState = {
   configured: boolean;
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (email: string, password: string, displayName: string) => Promise<void>;
+  sendPasswordReset: (email: string) => Promise<void>;
   signOut: () => Promise<void>;
 };
 
@@ -90,6 +92,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await signInWithEmailAndPassword(auth, email, password);
   }
 
+  /**
+   * Emails a password-reset link via Firebase Auth. The link, the reset page
+   * and the token handling are all Firebase's own, so no password ever passes
+   * through this app. Template wording/sender can be customised in Firebase
+   * Console -> Authentication -> Templates.
+   */
+  async function sendPasswordReset(email: string) {
+    const auth = getFirebaseAuth();
+    if (!auth) {
+      throw new Error("Portal is not configured.");
+    }
+    await sendPasswordResetEmail(auth, email.trim());
+  }
+
   async function signOut() {
     const auth = getFirebaseAuth();
     if (!auth) return;
@@ -97,7 +113,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, configured, signIn, signUp, signOut }}>
+    <AuthContext.Provider value={{ user, loading, configured, signIn, signUp, sendPasswordReset, signOut }}>
       {children}
     </AuthContext.Provider>
   );

@@ -85,12 +85,17 @@ export function SignInForm() {
       </div>
 
       <div className="mb-6">
-        <label
-          htmlFor="password"
-          className="block text-sm font-bold text-ink mb-2"
-        >
-          Password
-        </label>
+        <div className="flex items-baseline justify-between mb-2">
+          <label htmlFor="password" className="block text-sm font-bold text-ink">
+            Password
+          </label>
+          <a
+            href="/client-portal/forgot-password"
+            className="text-sm font-bold text-primary underline underline-offset-2 hover:text-ink"
+          >
+            Forgot password?
+          </a>
+        </div>
         <input
           id="password"
           name="password"
