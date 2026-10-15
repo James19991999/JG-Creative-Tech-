@@ -18,8 +18,8 @@ const iconButtonClass =
 
 /**
  * Site footer, laid out in the conventional order visitors expect:
- *   1. newsletter call-to-action band
- *   2. brand + social | Services | Company | Contact | Mobile app
+ *   1. brand + social | newsletter card
+ *   2. Services | Company | Contact | Mobile app
  *   3. legal bar (copyright, tagline, policy links)
  * Each link group is its own labelled <nav> landmark and the contact
  * details sit in a semantic <address>, so screen-reader users can jump
@@ -33,21 +33,21 @@ export function SiteFooter() {
   return (
     <footer className="bg-primary-container text-on-primary-container px-6 md:px-12">
       <div className="max-w-7xl mx-auto">
-        {/* 1. Newsletter band */}
-        <div className="grid gap-6 md:grid-cols-2 md:items-center py-12 border-b border-white/15">
-          <h2 className="text-white font-bold font-newsreader text-2xl">
-            {t("stayInLoop")}
-          </h2>
-          <NewsletterSignup />
-        </div>
-
-        {/* 2. Main columns */}
-        <div className="grid grid-cols-2 gap-x-8 gap-y-12 py-14 md:grid-cols-3 xl:grid-cols-12 xl:gap-x-10">
-          <div className="col-span-2 md:col-span-3 xl:col-span-3">
-            <div className="text-2xl font-newsreader font-bold text-white mb-4">
-              JG Creative Tech
+        {/* 1. Brand + newsletter */}
+        <div className="grid grid-cols-1 gap-10 py-14 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div className="min-w-0">
+            <div className="flex items-center gap-3 mb-5">
+              <span
+                aria-hidden="true"
+                className="flex h-11 w-11 items-center justify-center rounded-xl bg-white font-newsreader text-xl font-bold text-primary shadow-lg shadow-black/20"
+              >
+                JG
+              </span>
+              <span className="text-2xl font-newsreader font-bold text-white">
+                JG Creative Tech
+              </span>
             </div>
-            <p className="font-manrope text-sm text-white/85 leading-relaxed mb-6 max-w-sm">
+            <p className="font-manrope text-sm text-white/85 leading-relaxed mb-6 max-w-md">
               {t("blurb")}
             </p>
             <ul aria-label={t("followUs")} className="flex gap-3">
@@ -91,7 +91,17 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <nav aria-label={t("servicesLandmark")} className="xl:col-span-2">
+          <div className="min-w-0 rounded-2xl border border-white/20 bg-white/10 p-6 md:p-8 shadow-lg shadow-black/10">
+            <h2 className="text-white font-bold font-newsreader text-2xl mb-4">
+              {t("stayInLoop")}
+            </h2>
+            <NewsletterSignup />
+          </div>
+        </div>
+
+        {/* 2. Link columns */}
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 py-12 border-t border-white/15 lg:grid-cols-[1fr_1fr_1.35fr_1.6fr] lg:gap-x-12">
+          <nav aria-label={t("servicesLandmark")}>
             <h2 className={headingClass}>{t("services")}</h2>
             <ul className="space-y-3 font-manrope text-sm">
               {footerServiceLinks.map((link) => (
@@ -104,7 +114,7 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label={t("companyLandmark")} className="xl:col-span-2">
+          <nav aria-label={t("companyLandmark")}>
             <h2 className={headingClass}>{t("company")}</h2>
             <ul className="space-y-3 font-manrope text-sm">
               {footerCompanyLinks.map((link) => (
@@ -117,7 +127,7 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <div className="col-span-2 md:col-span-1 xl:col-span-3" role="group" aria-label={t("contactLandmark")}>
+          <div className="col-span-2 md:col-span-1" role="group" aria-label={t("contactLandmark")}>
             <h2 className={headingClass}>{t("contact")}</h2>
             <address className="not-italic space-y-3 font-manrope text-sm text-white/85">
               <p>{siteConfig.contact.address}</p>
@@ -140,18 +150,17 @@ export function SiteFooter() {
             </address>
           </div>
 
-          <div className="col-span-2 md:col-span-3 xl:col-span-2" role="group" aria-label={t("appHeading")}>
+          <div className="col-span-2 md:col-span-1" role="group" aria-label={t("appHeading")}>
             <h2 className={headingClass}>{t("appHeading")}</h2>
-            <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-10 xl:flex-col xl:items-start xl:gap-0">
-            <div className="flex items-center gap-4 max-w-xs xl:flex-col xl:items-start xl:gap-3">
+            <div className="flex items-start gap-4">
               <div className="shrink-0 rounded-xl bg-white p-1.5 shadow-lg shadow-black/20">
                 <FooterQrCode
                   url={siteConfig.qrUrl}
                   label={t("qrLabel")}
-                  className="w-24 h-24 block"
+                  className="w-[84px] h-[84px] block"
                 />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-white font-bold font-newsreader text-sm mb-1">
                   {t("qrTitle")}
                 </p>
@@ -161,7 +170,6 @@ export function SiteFooter() {
               </div>
             </div>
             <StoreBadges showHeading={false} />
-            </div>
           </div>
         </div>
 
