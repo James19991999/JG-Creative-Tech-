@@ -17,6 +17,13 @@ export const siteConfig = {
     dpoEmail: "privacy@jgcreative.tech",
     address: "Westlands Business District, Nairobi, Kenya",
   },
+  /**
+   * Where the footer QR code sends phones. Points at the live deployment
+   * (not `url` above, which is the canonical/SEO domain) so a scan always
+   * resolves; change this one line if the site moves. utm params let Google
+   * Analytics attribute visits that came from a scan.
+   */
+  qrUrl: "https://jg-creative-tech.vercel.app/?utm_source=footer_qr&utm_medium=qr&utm_campaign=scan_to_install",
   social: {
     linkedin: "https://www.linkedin.com/in/james-maruti-a6738231a",
     github: "https://github.com/James19991999",

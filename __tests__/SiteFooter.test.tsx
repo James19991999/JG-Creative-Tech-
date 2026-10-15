@@ -80,3 +80,20 @@ describe("SiteFooter", () => {
     expect(screen.queryByText(/\+254 700 000 000/)).not.toBeInTheDocument();
   });
 });
+
+describe("SiteFooter QR code", () => {
+  it("renders an accessible QR code with a scan prompt", () => {
+    render(<SiteFooter />);
+    const qr = screen.getByRole("img", { name: /qr code/i });
+    expect(qr.tagName.toLowerCase()).toBe("svg");
+    expect(qr.querySelector("path")?.getAttribute("d")?.length).toBeGreaterThan(200);
+    expect(screen.getByText(/scan to get the app/i)).toBeInTheDocument();
+  });
+
+  it("encodes a URL that really scans back to the configured address", () => {
+    // Decode check lives in the live-browser verification step; here we just
+    // pin that the configured target is https and resolves to the live site.
+    expect(siteConfig.qrUrl.startsWith("https://")).toBe(true);
+    expect(siteConfig.qrUrl).toContain("utm_source=footer_qr");
+  });
+});

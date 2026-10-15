@@ -7,6 +7,7 @@ import {
   siteConfig,
 } from "@/lib/site-config";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
+import { FooterQrCode } from "@/components/FooterQrCode";
 
 /**
  * Footer shared by the main marketing pages. Mirrors the Stitch "Footer"
@@ -117,6 +118,23 @@ export function SiteFooter() {
                   mail
                 </span>
               </a>
+            </div>
+            <div className="mt-8 flex items-center gap-4 max-w-xs">
+              <div className="shrink-0 rounded-xl bg-white p-1.5 shadow-lg shadow-black/20">
+                <FooterQrCode
+                  url={siteConfig.qrUrl}
+                  label={t("qrLabel")}
+                  className="w-24 h-24 block"
+                />
+              </div>
+              <div>
+                <p className="text-white font-bold font-newsreader text-sm mb-1">
+                  {t("qrTitle")}
+                </p>
+                <p className="font-manrope text-xs text-white/80 leading-relaxed">
+                  {t("qrHint")}
+                </p>
+              </div>
             </div>
           </div>
         </div>

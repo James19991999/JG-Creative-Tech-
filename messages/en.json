@@ -35,7 +35,10 @@
     "linkedinLabel": "JG Creative Tech on LinkedIn (opens in a new tab)",
     "githubLabel": "JG Creative Tech on GitHub (opens in a new tab)",
     "emailLabel": "Email JG Creative Tech",
-    "craftedIn": "Crafted in Nairobi for the Global Stage."
+    "craftedIn": "Crafted in Nairobi for the Global Stage.",
+    "qrTitle": "Scan to get the app",
+    "qrHint": "Open on your phone, then tap Install or Add to Home Screen.",
+    "qrLabel": "QR code that opens the JG Creative Tech website on your phone"
   },
   "home": {
     "metaTitle": "JG Creative Tech Solution | Digital Infrastructure for Kenyan SMEs",

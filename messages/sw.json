@@ -35,7 +35,10 @@
     "linkedinLabel": "JG Creative Tech kwenye LinkedIn (inafungua kichupo kipya)",
     "githubLabel": "JG Creative Tech kwenye GitHub (inafungua kichupo kipya)",
     "emailLabel": "Tuma Barua Pepe kwa JG Creative Tech",
-    "craftedIn": "Imetengenezwa Nairobi kwa Ajili ya Jukwaa la Kimataifa."
+    "craftedIn": "Imetengenezwa Nairobi kwa Ajili ya Jukwaa la Kimataifa.",
+    "qrTitle": "Skani upate programu",
+    "qrHint": "Fungua kwenye simu yako, kisha gusa Sakinisha au Ongeza kwenye Skrini ya Kwanza.",
+    "qrLabel": "Msimbo wa QR unaofungua tovuti ya JG Creative Tech kwenye simu yako"
   },
   "home": {
     "metaTitle": "JG Creative Tech Solution | Miundombinu ya Kidijitali kwa SME za Kenya",
