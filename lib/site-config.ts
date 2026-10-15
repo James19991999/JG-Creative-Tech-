@@ -43,6 +43,8 @@ export const siteConfig = {
    */
   whatsapp: {
     phoneNumber: "254115418191",
+    /** Human-readable form of phoneNumber, shown in the footer. */
+    displayNumber: "+254 115 418 191",
     defaultMessage: "Hi! I'd like to talk about a project.",
   },
 } as const;

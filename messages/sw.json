@@ -44,7 +44,13 @@
     "availableOn": "Pakua kwenye",
     "googlePlay": "Google Play",
     "appStore": "App Store",
-    "opensInNewTab": "inafunguka kwenye kichupo kipya"
+    "opensInNewTab": "inafunguka kwenye kichupo kipya",
+    "contact": "Wasiliana Nasi",
+    "contactLandmark": "Mawasiliano",
+    "whatsappLabel": "Piga gumzo na JG Creative Tech kwenye WhatsApp (inafungua kichupo kipya)",
+    "followUs": "Tufuate",
+    "appHeading": "Programu ya simu",
+    "legalLandmark": "Kisheria"
   },
   "home": {
     "metaTitle": "JG Creative Tech Solution | Miundombinu ya Kidijitali kwa SME za Kenya",

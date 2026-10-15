@@ -44,7 +44,13 @@
     "availableOn": "Get it on",
     "googlePlay": "Google Play",
     "appStore": "App Store",
-    "opensInNewTab": "opens in a new tab"
+    "opensInNewTab": "opens in a new tab",
+    "contact": "Contact",
+    "contactLandmark": "Contact details",
+    "whatsappLabel": "Chat with JG Creative Tech on WhatsApp (opens in a new tab)",
+    "followUs": "Follow us",
+    "appHeading": "Mobile app",
+    "legalLandmark": "Legal"
   },
   "home": {
     "metaTitle": "JG Creative Tech Solution | Digital Infrastructure for Kenyan SMEs",

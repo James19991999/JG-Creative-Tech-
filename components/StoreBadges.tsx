@@ -15,18 +15,23 @@ export function StoreBadges({
     { key: "googlePlay", href: siteConfig.playStoreUrl },
     { key: "appStore", href: siteConfig.appStoreUrl },
   ],
+  showHeading = true,
 }: {
   stores?: Store[];
+  /** Hide the "Mobile apps" sub-heading when a parent already provides one. */
+  showHeading?: boolean;
 }) {
   const t = useTranslations("footer");
   const base =
     "inline-flex flex-col rounded-lg border border-white/30 px-3.5 py-2 font-manrope leading-tight";
 
   return (
-    <div className="mt-8">
-      <p className="text-white font-bold font-newsreader text-sm mb-3">
-        {t("storesTitle")}
-      </p>
+    <div className={showHeading ? "mt-8" : "mt-5"}>
+      {showHeading && (
+        <p className="text-white font-bold font-newsreader text-sm mb-3">
+          {t("storesTitle")}
+        </p>
+      )}
       <ul className="flex flex-wrap gap-3">
         {stores.map((s) => (
           <li key={s.key}>

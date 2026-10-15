@@ -97,3 +97,36 @@ describe("SiteFooter QR code", () => {
     expect(siteConfig.qrUrl).toContain("utm_source=footer_qr");
   });
 });
+
+describe("SiteFooter structure", () => {
+  it("exposes each link group as a labelled landmark", () => {
+    render(<SiteFooter />);
+    ["Services", "Company", "Legal"].forEach((name) => {
+      expect(screen.getByRole("navigation", { name })).toBeInTheDocument();
+    });
+    expect(screen.getByRole("group", { name: /contact details/i })).toBeInTheDocument();
+  });
+
+  it("lists real contact details: address, email and WhatsApp", () => {
+    render(<SiteFooter />);
+    expect(screen.getByText(siteConfig.contact.address)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: siteConfig.contact.email })
+    ).toHaveAttribute("href", `mailto:${siteConfig.contact.email}`);
+    const wa = screen.getByRole("link", { name: /whatsapp/i });
+    expect(wa).toHaveAttribute("href", `https://wa.me/${siteConfig.whatsapp.phoneNumber}`);
+    expect(wa).toHaveAttribute("rel", "noopener noreferrer");
+    expect(wa).toHaveTextContent(siteConfig.whatsapp.displayNumber);
+  });
+
+  it("keeps a single newsletter form and a single heading per section", () => {
+    render(<SiteFooter />);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
+      "Stay in the loop",
+      "Services",
+      "Company",
+      "Contact",
+      "Mobile app",
+    ]);
+  });
+});
