@@ -50,12 +50,13 @@
     for why. In light mode it's identical to the old text-primary
     value, so this line changes nothing visually.
   */
-  --color-ink: 0 30 64; /* #001e40 */
+  --color-ink: 22 56 150; /* #163896 - deep logo-blue headings */
 
-  --color-primary: 0 30 64; /* #001e40 - decorative dark bg role only now */
+  --color-primary: 35 97 231; /* #2361e7 - logo blue (shared with james-maruti) */
   --color-on-primary: 255 255 255;
-  --color-primary-container: 0 51 102; /* #003366 */
-  --color-on-primary-container: 121 157 214; /* #799dd6 */
+  --color-primary-container: 28 72 176; /* #1c48b0 - large brand bands + footer */
+  --color-deep: 18 40 112; /* #122870 - gradient depth */
+  --color-on-primary-container: 240 245 255; /* #f0f5ff - >=5:1 on logo blue and primary-container */
 
   --color-secondary: 0 106 106; /* #006a6a */
   --color-on-secondary: 255 255 255;
@@ -69,8 +70,8 @@
 
   --color-inverse-surface: 45 49 51;
   --color-inverse-on-surface: 239 241 243;
-  --color-inverse-primary: 167 200 255;
-  --color-surface-tint: 58 95 148;
+  --color-inverse-primary: 147 178 255;
+  --color-surface-tint: 35 97 231;
 
   /*
     "accent" is a second token this project introduces, for the same
@@ -107,15 +108,16 @@
   /* Headline ink flips to a light, brand-tinted blue - the same value
      as the existing (mode-invariant) inverse-primary/primary-fixed-dim
      tokens, so no new color is invented here. */
-  --color-ink: 167 200 255; /* #a7c8ff */
+  --color-ink: 160 190 255; /* #a0beff */
 
   /* bg-primary keeps its "solid dark navy block" role, just lightened
      slightly so it reads as a distinct, elevated surface against the
      now-dark page background rather than disappearing into it. */
-  --color-primary: 15 46 82; /* #0f2e52 */
+  --color-primary: 35 97 231; /* #2361e7 - logo blue */
   --color-on-primary: 255 255 255;
-  --color-primary-container: 12 40 71; /* #0c2847 */
-  --color-on-primary-container: 121 157 214; /* unchanged - verified 4.96:1 against the new container */
+  --color-primary-container: 22 54 128; /* #163680 */
+  --color-deep: 12 28 78; /* #0c1c4e */
+  --color-on-primary-container: 235 242 255; /* #ebf2ff */
 
   --color-secondary: 92 201 201; /* #5cc9c9 - lightened for legibility as text on a dark bg */
   --color-on-secondary: 255 255 255;
@@ -129,8 +131,8 @@
 
   --color-inverse-surface: 232 236 240;
   --color-inverse-on-surface: 20 29 39;
-  --color-inverse-primary: 15 46 82;
-  --color-surface-tint: 121 157 214;
+  --color-inverse-primary: 35 97 231;
+  --color-surface-tint: 125 168 250;
 
   /* Verified 10.61:1 on the dark page bg, 8.78:1 on dark cards - see
      lib/blog.ts-adjacent contrast notes / commit message for the
@@ -301,26 +303,26 @@ body {
    contrast is unchanged. The footer deliberately stays solid brand blue.
    ------------------------------------------------------------------ */
 :root {
-  --glass-alpha: 0.64;
-  --glass-bar-alpha: 0.58;
-  --glass-alpha-soft: 0.5;
+  --glass-alpha: 0.40;
+  --glass-bar-alpha: 0.52;
+  --glass-alpha-soft: 0.30;
   --glass-border: 255 255 255 / 0.7;
   --glass-shine: 255 255 255 / 0.7;
   --glass-edge: 255 255 255 / 0.9;
-  --glass-shadow: 0 30 64 / 0.10;
-  --glow-blue: 0 82 163;      /* brand blue, lifted from logo navy */
+  --glass-shadow: 18 40 112 / 0.12;
+  --glow-blue: 35 97 231;     /* logo blue */
   --glow-clay: 184 92 56;     /* warm rust accent */
   --glow-teal: 0 140 140;     /* secondary teal */
 }
 .dark {
-  --glass-alpha: 0.6;
-  --glass-bar-alpha: 0.55;
-  --glass-alpha-soft: 0.48;
+  --glass-alpha: 0.34;
+  --glass-bar-alpha: 0.42;
+  --glass-alpha-soft: 0.26;
   --glass-border: 255 255 255 / 0.12;
   --glass-shine: 255 255 255 / 0.08;
   --glass-edge: 255 255 255 / 0.16;
   --glass-shadow: 0 0 0 / 0.4;
-  --glow-blue: 70 130 220;
+  --glow-blue: 80 140 255;
   --glow-clay: 214 120 84;
   --glow-teal: 60 180 180;
 }
@@ -337,23 +339,25 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(60rem 36rem at 10% -8%, rgb(var(--glow-blue) / 0.16), transparent 65%),
-    radial-gradient(46rem 30rem at 100% 20%, rgb(var(--glow-clay) / 0.10), transparent 65%),
-    radial-gradient(52rem 34rem at 30% 108%, rgb(var(--glow-teal) / 0.13), transparent 65%);
+    radial-gradient(56rem 34rem at 8% -6%, rgb(var(--glow-blue) / 0.26), transparent 66%),
+    radial-gradient(40rem 28rem at 102% 16%, rgb(var(--glow-clay) / 0.16), transparent 66%),
+    radial-gradient(44rem 30rem at 96% 70%, rgb(var(--glow-blue) / 0.14), transparent 66%),
+    radial-gradient(50rem 32rem at 28% 108%, rgb(var(--glow-teal) / 0.20), transparent 66%);
 }
 .dark body::before {
   background:
-    radial-gradient(60rem 36rem at 10% -8%, rgb(var(--glow-blue) / 0.20), transparent 65%),
-    radial-gradient(46rem 30rem at 100% 20%, rgb(var(--glow-clay) / 0.10), transparent 65%),
-    radial-gradient(52rem 34rem at 30% 108%, rgb(var(--glow-teal) / 0.12), transparent 65%);
+    radial-gradient(56rem 34rem at 8% -6%, rgb(var(--glow-blue) / 0.30), transparent 66%),
+    radial-gradient(40rem 28rem at 102% 16%, rgb(var(--glow-clay) / 0.14), transparent 66%),
+    radial-gradient(44rem 30rem at 96% 70%, rgb(var(--glow-blue) / 0.16), transparent 66%),
+    radial-gradient(50rem 32rem at 28% 108%, rgb(var(--glow-teal) / 0.16), transparent 66%);
 }
 
 /* Header: clear frosted glass with a bright lower edge. */
 .glass-nav {
   background-color: rgb(var(--color-surface-container-lowest) / var(--glass-bar-alpha)) !important;
   background-image: linear-gradient(180deg, rgb(var(--glass-shine)), rgb(255 255 255 / 0) 70%);
-  backdrop-filter: blur(22px) saturate(170%);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
   border-bottom: 1px solid rgb(var(--glass-border));
   box-shadow: 0 1px 0 rgb(var(--glass-edge)) inset, 0 8px 28px -14px rgb(var(--glass-shadow));
 }
@@ -361,9 +365,11 @@ body::before {
 /* Cards and panels inside page content become frosted glass. */
 :is(main, [role="dialog"], aside) :is(.bg-surface-container-lowest, .bg-surface-container-low):not(input):not(textarea):not(select):not(.bg-primary):not(.bg-primary-container) {
   background-color: rgb(var(--color-surface-container-lowest) / var(--glass-alpha));
-  background-image: linear-gradient(135deg, rgb(var(--glass-shine)), rgb(255 255 255 / 0) 42%);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  background-image:
+    linear-gradient(135deg, rgb(var(--glass-shine)), rgb(255 255 255 / 0) 42%),
+    linear-gradient(180deg, rgb(var(--glow-blue) / 0.05), rgb(var(--glow-blue) / 0.02));
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
   border-color: rgb(var(--glass-border));
   box-shadow: 0 1px 0 rgb(var(--glass-edge)) inset, 0 12px 32px -20px rgb(var(--glass-shadow));
 }
@@ -380,7 +386,7 @@ body::before {
 footer.bg-primary-container {
   background-image:
     linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 30%),
-    linear-gradient(135deg, rgb(var(--color-primary-container)) 0%, rgb(var(--color-primary)) 100%);
+    linear-gradient(135deg, rgb(var(--color-primary-container)) 0%, rgb(var(--color-deep)) 100%);
   border-top: 1px solid rgb(var(--glow-clay) / 0.55);
   box-shadow: 0 1px 0 rgb(255 255 255 / 0.14) inset;
 }

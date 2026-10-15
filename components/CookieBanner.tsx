@@ -28,7 +28,7 @@ export function CookieBanner() {
       aria-label="Cookie consent"
       className="fixed bottom-0 left-0 right-0 z-[60] md:bottom-6 md:left-6 md:right-auto md:max-w-md"
     >
-      <div className="bg-primary text-on-primary shadow-2xl md:rounded-2xl p-6 md:p-8">
+      <div className="bg-primary-container text-on-primary shadow-2xl md:rounded-2xl p-6 md:p-8">
         <div className="flex items-start gap-4 mb-5">
           <span
             className="material-symbols-outlined text-2xl text-secondary-fixed mt-0.5 flex-shrink-0"

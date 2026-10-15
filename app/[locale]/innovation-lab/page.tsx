@@ -148,7 +148,7 @@ export default function InnovationLabPage() {
         <section className="px-6 py-20 bg-primary text-on-primary text-center relative overflow-hidden">
           <div aria-hidden="true" className="absolute -top-12 -left-12 w-48 h-48 bg-on-tertiary-container opacity-10 rounded-full blur-3xl" />
           <div className="relative z-10 max-w-2xl mx-auto">
-            <span className="material-symbols-outlined text-on-tertiary-container mb-6 inline-block scale-150" aria-hidden="true">
+            <span className="material-symbols-outlined text-white mb-6 inline-block scale-150" aria-hidden="true">
               format_quote
             </span>
             <blockquote className="font-newsreader text-2xl italic leading-snug mb-8">

@@ -38,7 +38,7 @@ export default function GlobalError({ error, reset }: Props) {
               type="button"
               onClick={reset}
               className="px-8 py-4 rounded-full font-bold text-white"
-              style={{ background: "linear-gradient(135deg, #001e40 0%, #003366 100%)" }}
+              style={{ background: "linear-gradient(135deg, #2361e7 0%, #1c48b0 100%)" }}
             >
               Try again
             </button>

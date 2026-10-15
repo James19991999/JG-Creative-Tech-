@@ -19,8 +19,8 @@ import { ImageResponse } from "next/og";
 export const ogImageSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
-const NAVY = "#001e40";
-const NAVY_LIGHT = "#003366";
+const NAVY = "#1c48b0";
+const NAVY_LIGHT = "#2361e7";
 const ACCENT = "#ff6f3a";
 
 export function OgTemplate({

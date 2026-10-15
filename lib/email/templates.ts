@@ -129,7 +129,7 @@ export function invoiceDueSoonEmail(clientName: string, invoice: ReminderInvoice
     html: wrapHtml(`
       <h2 style="margin-bottom: 4px;">Hi ${escapeHtml(clientName)},</h2>
       <p>Just a friendly reminder that invoice <strong>${escapeHtml(invoice.number)}</strong> for <strong>${escapeHtml(invoice.amountFormatted)}</strong> is due on <strong>${escapeHtml(invoice.dueDate)}</strong>.</p>
-      <p><a href="${portalUrl}" style="display: inline-block; background: #001e40; color: #fff; padding: 10px 20px; border-radius: 999px; text-decoration: none; font-weight: bold;">View and pay in your portal</a></p>
+      <p><a href="${portalUrl}" style="display: inline-block; background: #2361e7; color: #fff; padding: 10px 20px; border-radius: 999px; text-decoration: none; font-weight: bold;">View and pay in your portal</a></p>
     `),
     text: `Hi ${clientName},\n\nJust a friendly reminder that invoice ${invoice.number} for ${invoice.amountFormatted} is due on ${invoice.dueDate}.\n\nView and pay: ${portalUrl}`,
   };
@@ -142,7 +142,7 @@ export function invoiceOverdueEmail(clientName: string, invoice: ReminderInvoice
     html: wrapHtml(`
       <h2 style="margin-bottom: 4px;">Hi ${escapeHtml(clientName)},</h2>
       <p>Invoice <strong>${escapeHtml(invoice.number)}</strong> for <strong>${escapeHtml(invoice.amountFormatted)}</strong> was due on <strong>${escapeHtml(invoice.dueDate)}</strong> and is now overdue. If you've already paid, please disregard this message.</p>
-      <p><a href="${portalUrl}" style="display: inline-block; background: #001e40; color: #fff; padding: 10px 20px; border-radius: 999px; text-decoration: none; font-weight: bold;">View and pay in your portal</a></p>
+      <p><a href="${portalUrl}" style="display: inline-block; background: #2361e7; color: #fff; padding: 10px 20px; border-radius: 999px; text-decoration: none; font-weight: bold;">View and pay in your portal</a></p>
     `),
     text: `Hi ${clientName},\n\nInvoice ${invoice.number} for ${invoice.amountFormatted} was due on ${invoice.dueDate} and is now overdue. If you've already paid, please disregard this message.\n\nView and pay: ${portalUrl}`,
   };

@@ -261,21 +261,21 @@ export default function TermsOfServicePage() {
       <footer className="bg-primary w-full">
         <div className="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-6 max-w-7xl mx-auto">
           <div className="flex flex-col items-center md:items-start gap-2">
-            <span className="font-newsreader italic text-on-tertiary-container text-xl font-bold">
+            <span className="font-newsreader italic text-white text-xl font-bold">
               JG Creative Tech
             </span>
-            <p className="font-manrope text-xs uppercase tracking-widest text-on-primary/70">
+            <p className="font-manrope text-xs uppercase tracking-widest text-on-primary/90">
               © 2026 JG Creative Tech. Engineered for Excellence.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-8">
-            <a className="font-manrope text-xs uppercase tracking-widest text-on-primary/70 hover:text-white transition-opacity" href="/legal/terms">
+            <a className="font-manrope text-xs uppercase tracking-widest text-on-primary/90 hover:text-white transition-opacity" href="/legal/terms">
               Terms of Service
             </a>
-            <a className="font-manrope text-xs uppercase tracking-widest text-on-primary/70 hover:text-white transition-opacity" href="/legal/privacy">
+            <a className="font-manrope text-xs uppercase tracking-widest text-on-primary/90 hover:text-white transition-opacity" href="/legal/privacy">
               Privacy Policy
             </a>
-            <a className="font-manrope text-xs uppercase tracking-widest text-on-primary/70 hover:text-white transition-opacity" href="/legal/cookies">
+            <a className="font-manrope text-xs uppercase tracking-widest text-on-primary/90 hover:text-white transition-opacity" href="/legal/cookies">
               Cookie Settings
             </a>
           </div>

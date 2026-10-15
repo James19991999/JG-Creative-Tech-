@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Premium digital infrastructure, web development, and growth strategy for Kenyan SMEs.",
     start_url: "/",
     display: "standalone",
-    background_color: "#001e40",
-    theme_color: "#001e40",
+    background_color: "#2361e7",
+    theme_color: "#2361e7",
     orientation: "portrait-primary",
     icons: [
       {

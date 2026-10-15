@@ -119,7 +119,7 @@ const config: Config = {
         "whisper-lg": "0 8px 40px -12px rgba(25, 28, 30, 0.06)",
       },
       backgroundImage: {
-        "gradient-primary": "linear-gradient(135deg, #001e40 0%, #003366 100%)",
+        "gradient-primary": "linear-gradient(135deg, #2361e7 0%, #1c48b0 100%)",
       },
     },
   },

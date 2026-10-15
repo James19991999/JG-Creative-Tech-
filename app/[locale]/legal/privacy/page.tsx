@@ -299,7 +299,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-8 font-manrope text-xs uppercase tracking-widest">
-            <a className="text-on-tertiary-container font-bold active:scale-95 transition-all" href="/legal/terms">
+            <a className="text-white underline underline-offset-4 font-bold active:scale-95 transition-all" href="/legal/terms">
               Terms of Service
             </a>
             <a className="text-on-primary-container hover:text-white transition-colors active:scale-95" href="/legal/privacy">

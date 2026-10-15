@@ -23,7 +23,7 @@ export function generateStaticParams() {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#001e40",
+  themeColor: "#2361e7",
 };
 
 export const metadata: Metadata = {
