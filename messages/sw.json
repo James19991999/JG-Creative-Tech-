@@ -38,7 +38,13 @@
     "craftedIn": "Imetengenezwa Nairobi kwa Ajili ya Jukwaa la Kimataifa.",
     "qrTitle": "Skani upate programu",
     "qrHint": "Fungua kwenye simu yako, kisha gusa Sakinisha au Ongeza kwenye Skrini ya Kwanza.",
-    "qrLabel": "Msimbo wa QR unaofungua tovuti ya JG Creative Tech kwenye simu yako"
+    "qrLabel": "Msimbo wa QR unaofungua tovuti ya JG Creative Tech kwenye simu yako",
+    "storesTitle": "Programu za simu",
+    "comingSoon": "Inakuja hivi karibuni",
+    "availableOn": "Pakua kwenye",
+    "googlePlay": "Google Play",
+    "appStore": "App Store",
+    "opensInNewTab": "inafunguka kwenye kichupo kipya"
   },
   "home": {
     "metaTitle": "JG Creative Tech Solution | Miundombinu ya Kidijitali kwa SME za Kenya",

@@ -24,6 +24,13 @@ export const siteConfig = {
    * Analytics attribute visits that came from a scan.
    */
   qrUrl: "https://jg-creative-tech.vercel.app/?utm_source=footer_qr&utm_medium=qr&utm_campaign=scan_to_install",
+  /**
+   * Native app listings. Empty = the footer shows a non-interactive
+   * "Coming soon" badge; paste the real store URL here when an app is
+   * published and the badge becomes a working link automatically.
+   */
+  playStoreUrl: "" as string,
+  appStoreUrl: "" as string,
   social: {
     linkedin: "https://www.linkedin.com/in/james-maruti-a6738231a",
     github: "https://github.com/James19991999",

@@ -8,6 +8,7 @@ import {
 } from "@/lib/site-config";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { FooterQrCode } from "@/components/FooterQrCode";
+import { StoreBadges } from "@/components/StoreBadges";
 
 /**
  * Footer shared by the main marketing pages. Mirrors the Stitch "Footer"
@@ -136,6 +137,7 @@ export function SiteFooter() {
                 </p>
               </div>
             </div>
+            <StoreBadges />
           </div>
         </div>
       </div>

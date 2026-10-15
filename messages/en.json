@@ -38,7 +38,13 @@
     "craftedIn": "Crafted in Nairobi for the Global Stage.",
     "qrTitle": "Scan to get the app",
     "qrHint": "Open on your phone, then tap Install or Add to Home Screen.",
-    "qrLabel": "QR code that opens the JG Creative Tech website on your phone"
+    "qrLabel": "QR code that opens the JG Creative Tech website on your phone",
+    "storesTitle": "Mobile apps",
+    "comingSoon": "Coming soon",
+    "availableOn": "Get it on",
+    "googlePlay": "Google Play",
+    "appStore": "App Store",
+    "opensInNewTab": "opens in a new tab"
   },
   "home": {
     "metaTitle": "JG Creative Tech Solution | Digital Infrastructure for Kenyan SMEs",
