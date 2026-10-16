@@ -1,3 +1,4 @@
+import { readJsonBody } from "@/lib/request-body";
 import { getClientIp, isSameOriginRequest } from "@/lib/request-security";
 import { NextResponse } from "next/server";
 import { isRateLimited } from "@/lib/rate-limit";
@@ -56,7 +57,7 @@ export async function POST(request: Request) {
 
   let body: unknown;
   try {
-    body = await request.json();
+    body = await readJsonBody(request, 64 * 1024);
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }

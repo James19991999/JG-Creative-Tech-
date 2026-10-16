@@ -1,3 +1,4 @@
+import { readJsonBody } from "@/lib/request-body";
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "crypto";
 import { getAdminDb } from "@/lib/firebase-admin";
@@ -56,7 +57,7 @@ export async function POST(request: Request) {
     challenge?: string;
   };
   try {
-    body = await request.json();
+    body = (await readJsonBody(request)) as typeof body;
   } catch {
     return NextResponse.json({ error: "Invalid payload." }, { status: 400 });
   }

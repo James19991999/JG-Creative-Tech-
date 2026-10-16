@@ -1,3 +1,4 @@
+import { readJsonBody } from "@/lib/request-body";
 import { getClientIp, isSameOriginRequest } from "@/lib/request-security";
 import { NextResponse } from "next/server";
 import { getAdminDb } from "@/lib/firebase-admin";
@@ -39,7 +40,7 @@ export async function POST(request: Request) {
 
   let body: unknown;
   try {
-    body = await request.json();
+    body = await readJsonBody(request);
   } catch {
     return NextResponse.json(
       { error: "Invalid request body." },
