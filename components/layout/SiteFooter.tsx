@@ -6,9 +6,16 @@ import {
   footerServiceLinks,
   siteConfig,
 } from "@/lib/site-config";
+import { portfolioProjects } from "@/lib/portfolio";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { FooterQrCode } from "@/components/FooterQrCode";
 import { StoreBadges } from "@/components/StoreBadges";
+
+// Products JG Creative Tech runs itself (live apps), from the portfolio data so
+// the footer can never drift from the Portfolio page.
+const footerProducts = portfolioProjects.filter(
+  (p) => p.kind === "product" && p.liveUrl,
+);
 
 const linkClass =
   "text-white/80 hover:text-white underline-offset-4 hover:underline transition-colors rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
@@ -100,7 +107,7 @@ export function SiteFooter() {
         </div>
 
         {/* 2. Link columns */}
-        <div className="grid grid-cols-2 gap-x-8 gap-y-12 py-12 border-t border-white/15 lg:grid-cols-[1fr_1fr_1.35fr_1.6fr] lg:gap-x-12">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 py-12 border-t border-white/15 lg:grid-cols-[1fr_1.15fr_1fr_1.35fr_1.6fr] lg:gap-x-12">
           <nav aria-label={t("servicesLandmark")}>
             <h2 className={headingClass}>{t("services")}</h2>
             <ul className="space-y-3 font-manrope text-sm">
@@ -109,6 +116,45 @@ export function SiteFooter() {
                   <Link href={link.href} className={linkClass}>
                     {tNav(link.key)}
                   </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label={t("productsLandmark")}>
+            <h2 className={headingClass}>{t("products")}</h2>
+            <ul className="space-y-4 font-manrope text-sm">
+              {footerProducts.map((product) => (
+                <li key={product.slug}>
+                  <a
+                    href={product.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  >
+                    {product.logo && (
+                      // Decorative: the product name beside it is the link text.
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={product.logo}
+                        alt=""
+                        width={40}
+                        height={40}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-10 w-10 shrink-0 rounded-[10px] shadow-md shadow-black/20 ring-1 ring-white/20 transition-transform group-hover:scale-105"
+                      />
+                    )}
+                    <span className="min-w-0">
+                      <span className="block font-semibold text-white/90 transition-colors group-hover:text-white">
+                        {product.name} <span aria-hidden="true">↗</span>
+                        <span className="sr-only">({t("opensInNewTab")})</span>
+                      </span>
+                      <span className="block text-xs text-primary-fixed-dim/80">
+                        {product.category}
+                      </span>
+                    </span>
+                  </a>
                 </li>
               ))}
             </ul>

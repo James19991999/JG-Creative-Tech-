@@ -21,6 +21,8 @@ export type PortfolioProject = {
   kind?: "client" | "product";
   /** Public URL of the live app, shown as a "Visit live app" button. */
   liveUrl?: string;
+  /** Small square product logo (96px) used in the footer. */
+  logo?: string;
 };
 
 /**
@@ -39,6 +41,7 @@ export const portfolioProjects: PortfolioProject[] = [
     client: "JG Creative Tech",
     kind: "product",
     liveUrl: "https://dispatch-flow-beta.vercel.app",
+    logo: "/products/dispatchflow-logo.png",
     category: "Fleet Operations SaaS",
     tagline: "Logistics management optimized for growing businesses",
     heroImage: "/portfolio/dispatchflow.png",
@@ -65,6 +68,7 @@ export const portfolioProjects: PortfolioProject[] = [
     client: "JG Creative Tech",
     kind: "product",
     liveUrl: "https://orbit-os-coral.vercel.app",
+    logo: "/products/orbitos-logo.png",
     category: "Remote Operations SaaS",
     tagline: "The distributed operating system for remote-first companies",
     heroImage: "/portfolio/orbitos.png",

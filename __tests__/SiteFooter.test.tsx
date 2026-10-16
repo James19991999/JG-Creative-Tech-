@@ -1,4 +1,6 @@
-import { screen } from "@testing-library/react";
+import fs from "fs";
+import path from "path";
+import { screen, within } from "@testing-library/react";
 import { renderWithIntl as render } from "@/test-support/test-utils";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import {
@@ -119,11 +121,40 @@ describe("SiteFooter structure", () => {
     expect(wa).toHaveTextContent(siteConfig.whatsapp.displayNumber);
   });
 
+  it("lists DispatchFlow and OrbitOS as products linking to the live apps", () => {
+    render(<SiteFooter />);
+    const nav = screen.getByRole("navigation", { name: "Products" });
+    const links = within(nav).getAllByRole("link");
+    expect(links.map((l) => l.getAttribute("href"))).toEqual([
+      "https://dispatch-flow-beta.vercel.app",
+      "https://orbit-os-coral.vercel.app",
+    ]);
+    expect(links[0]).toHaveTextContent("DispatchFlow");
+    expect(links[1]).toHaveTextContent("OrbitOS");
+    links.forEach((l) => {
+      expect(l).toHaveAttribute("target", "_blank");
+      expect(l).toHaveAttribute("rel", expect.stringContaining("noopener"));
+    });
+  });
+
+  it("shows each product's logo (decorative, files exist)", () => {
+    render(<SiteFooter />);
+    const nav = screen.getByRole("navigation", { name: "Products" });
+    const imgs = nav.querySelectorAll("img");
+    expect(imgs).toHaveLength(2);
+    imgs.forEach((img) => {
+      expect(img).toHaveAttribute("alt", "");
+      const file = path.join(process.cwd(), "public", img.getAttribute("src")!);
+      expect(fs.existsSync(file)).toBe(true);
+    });
+  });
+
   it("keeps a single newsletter form and a single heading per section", () => {
     render(<SiteFooter />);
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
       "Stay in the loop",
       "Services",
+      "Products",
       "Company",
       "Contact",
       "Mobile app",
