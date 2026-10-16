@@ -27,6 +27,12 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  // iOS/iPadOS "Add to Home Screen": opens full-screen like an app.
+  appleWebApp: {
+    capable: true,
+    title: "JG Creative Tech",
+    statusBarStyle: "default",
+  },
   metadataBase: new URL("https://www.jgcreativetech.solutions"),
   title: {
     default: "JG Creative Tech Solution | Digital Infrastructure for Kenyan SMEs",

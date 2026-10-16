@@ -11,20 +11,18 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#2361e7",
     theme_color: "#2361e7",
-    orientation: "portrait-primary",
+    // 192 + 512 are what Chrome/Edge (Windows, macOS, ChromeOS, Android)
+    // need to offer "Install". The artwork is a full-bleed square with the
+    // lettering inside the maskable safe zone, so the same files serve as
+    // maskable icons (Android crops them to a circle/squircle without
+    // cutting the "JG"). No orientation lock, so tablets and desktop
+    // windows can rotate/resize freely.
     icons: [
-      {
-        src: "/icon.png",
-        sizes: "512x512",
-        type: "image/png",
-        purpose: "any",
-      },
-      {
-        src: "/apple-icon.png",
-        sizes: "180x180",
-        type: "image/png",
-        purpose: "any",
-      },
+      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: "/apple-icon.png", sizes: "180x180", type: "image/png", purpose: "any" },
     ],
     categories: ["business", "technology"],
   };
