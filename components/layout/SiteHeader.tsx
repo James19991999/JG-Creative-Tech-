@@ -91,17 +91,19 @@ export function SiteHeader({ activeHref, className = "" }: SiteHeaderProps) {
             })}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1 sm:gap-3">
             <SearchTriggerButton />
-            <div className="hidden md:flex items-center gap-3">
+            <div className="hidden md:block">
               <LanguageSwitcher />
-              <ThemeToggle />
             </div>
+            {/* Theme toggle stays in the bar on every screen size so it is
+                reachable without opening the mobile menu. */}
+            <ThemeToggle />
 
             {/* CTA — always visible */}
             <Link
               href="/get-started/discovery"
-              className="gradient-primary text-on-primary px-5 py-2.5 rounded-full font-manrope font-bold text-sm hover:opacity-90 transition-all active:scale-95"
+              className="gradient-primary text-on-primary px-3.5 sm:px-5 py-2.5 rounded-full font-manrope font-bold text-sm whitespace-nowrap hover:opacity-90 transition-all active:scale-95"
             >
               {t("getStarted")}
             </Link>
@@ -195,7 +197,6 @@ export function SiteHeader({ activeHref, className = "" }: SiteHeaderProps) {
           <div className="border-t border-outline-variant/20 pt-6">
             <div className="flex items-center justify-between mb-6">
               <LanguageSwitcher />
-              <ThemeToggle />
             </div>
             <Link
               href="/schedule-consultation"

@@ -23,6 +23,18 @@ describe("SiteHeader", () => {
     (usePathname as jest.Mock).mockReturnValue("/");
   });
 
+  it("keeps the theme toggle in the header bar (not only inside the mobile menu)", async () => {
+    const user = userEvent.setup();
+    renderHeader();
+    const toggle = await screen.findByRole("button", { name: /switch to (dark|light) mode/i });
+    // Single toggle, outside the (closed) mobile drawer.
+    expect(screen.getAllByRole("button", { name: /switch to (dark|light) mode/i })).toHaveLength(1);
+    expect(toggle.closest("#mobile-nav-drawer")).toBeNull();
+    const before = toggle.getAttribute("aria-label");
+    await user.click(toggle);
+    expect(screen.getByRole("button", { name: /switch to (dark|light) mode/i }).getAttribute("aria-label")).not.toBe(before);
+  });
+
   it("renders the logo mark linking to home", () => {
     renderHeader();
 
