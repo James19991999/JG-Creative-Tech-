@@ -6,6 +6,7 @@ import { CookieBanner } from "@/components/CookieBanner";
 import { RouteTransition } from "@/components/RouteTransition";
 import { ServiceWorkerRegistration } from "@/components/ServiceWorkerRegistration";
 import { themeInitScript } from "@/lib/theme-script";
+import { siteUrl } from "@/lib/site-config";
 
 /**
  * The client portal is a separate Next.js "root layout" from the
@@ -24,7 +25,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.jgcreativetech.solutions"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Infrastructure Portal | JG Creative Tech",
     template: "%s | JG Creative Tech",

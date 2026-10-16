@@ -170,6 +170,7 @@ export function SiteHeader({ activeHref, className = "" }: SiteHeaderProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    prefetch={link.href.startsWith("/client-portal") ? false : undefined}
                     aria-current={isActive ? "page" : undefined}
                     className={`flex items-center gap-3 px-4 py-3 rounded-xl font-manrope font-medium transition-colors ${
                       isActive

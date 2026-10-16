@@ -57,7 +57,7 @@ export default async function HomePage({ params }: Props) {
           <HeroVideo
             mp4Src="/videos/hero-showcase.mp4"
             webmSrc="/videos/hero-showcase.webm"
-            poster="/videos/hero-poster.jpg"
+            poster="/videos/hero-poster.webp"
           />
           <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-8 pb-10 pt-28 md:py-0 w-full">
             <div className="max-w-2xl">

@@ -6,15 +6,13 @@ import Script from "next/script";
 import "../globals.css";
 import { routing } from "@/i18n/routing";
 import { JsonLd } from "@/components/JsonLd";
-import { CookieBanner } from "@/components/CookieBanner";
 import { RouteTransition } from "@/components/RouteTransition";
 import { ServiceWorkerRegistration } from "@/components/ServiceWorkerRegistration";
 import { CommandPaletteProvider } from "@/components/CommandPalette";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { ChatWidget } from "@/components/ChatWidget";
-import { Analytics } from "@/components/Analytics";
+import { DeferredWidgets } from "@/components/DeferredWidgets";
 import { getSearchIndex } from "@/lib/search-index";
 import { themeInitScript } from "@/lib/theme-script";
+import { siteUrl } from "@/lib/site-config";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -27,13 +25,16 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  // iOS/iPadOS "Add to Home Screen": opens full-screen like an app.
+  metadataBase: new URL(siteUrl),
+  // iOS/iPadOS "Add to Home Screen": opens full-screen like an app, with
+  // the short name under the icon. (Apple has no install prompt - users
+  // use Share -> Add to Home Screen; the apple-icon.png is picked up
+  // automatically.)
   appleWebApp: {
     capable: true,
     title: "JG Creative Tech",
     statusBarStyle: "default",
   },
-  metadataBase: new URL("https://www.jgcreativetech.solutions"),
   title: {
     default: "JG Creative Tech Solution | Digital Infrastructure for Kenyan SMEs",
     template: "%s | JG Creative Tech",
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_KE",
-    url: "https://www.jgcreativetech.solutions",
+    url: siteUrl,
     siteName: "JG Creative Tech",
     title: "JG Creative Tech Solution | Digital Infrastructure for Kenyan SMEs",
     description:
@@ -105,16 +106,49 @@ export default async function LocaleLayout({
         */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font -- intentional: see note above, next/font/google requires build-time network access this environment doesn't have */}
+        {/*
+          Font stylesheets are loaded NON-render-blocking: they start as
+          media="print" (the browser fetches them at low priority without
+          holding back first paint) and the tiny script below flips them to
+          media="all" once loaded. Text paints immediately in the fallback
+          font and swaps (display=swap); the icon font uses display=block
+          with a fixed-size icon box (see globals.css), so icons never flash
+          as words or move the layout. <noscript> keeps it working without JS.
+        */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font -- see note above */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&display=swap"
+          data-font-css
           rel="stylesheet"
+          media="print"
+          href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&display=swap"
+          suppressHydrationWarning
         />
         {/* eslint-disable-next-line @next/next/no-page-custom-font -- Material Symbols icon font, same rationale as above */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+          data-font-css
           rel="stylesheet"
+          media="print"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+          suppressHydrationWarning
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var l=document.querySelectorAll('link[data-font-css]');for(var i=0;i<l.length;i++){(function(k){if(k.sheet){k.media='all'}else{k.addEventListener('load',function(){k.media='all'})}})(l[i])}})()",
+          }}
+        />
+        <noscript>
+          {/* eslint-disable-next-line @next/next/no-page-custom-font -- noscript fallback for the same fonts */}
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&display=swap"
+          />
+          {/* eslint-disable-next-line @next/next/no-page-custom-font -- noscript fallback for the same fonts */}
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+          />
+        </noscript>
         <JsonLd />
         <Script
           id="theme-init"
@@ -133,10 +167,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <CommandPaletteProvider items={getSearchIndex()}>
             <RouteTransition>{children}</RouteTransition>
-            <CookieBanner />
-            <WhatsAppButton />
-            <ChatWidget />
-            <Analytics />
+            <DeferredWidgets />
             <ServiceWorkerRegistration />
           </CommandPaletteProvider>
         </NextIntlClientProvider>

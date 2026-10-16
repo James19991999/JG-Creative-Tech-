@@ -3,7 +3,7 @@ import { portfolioProjects } from "@/lib/portfolio";
 import { getAllPosts } from "@/lib/blog";
 import { routing } from "@/i18n/routing";
 
-const baseUrl = "https://www.jgcreativetech.solutions";
+import { siteUrl as baseUrl } from "@/lib/site-config";
 
 /**
  * Generates /sitemap.xml at build/request time. Excludes pages marked

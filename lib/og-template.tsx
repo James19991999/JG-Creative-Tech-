@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { siteUrl } from "@/lib/site-config";
 
 /**
  * Shared template for every route's opengraph-image.tsx. Next.js
@@ -110,7 +111,7 @@ export function OgTemplate({
 
       {/* Footer URL */}
       <span style={{ fontSize: 20, color: "#799dd6", display: "flex" }}>
-        jgcreativetech.solutions
+        {siteUrl.replace(/^https?:\/\//, "")}
       </span>
     </div>
   );

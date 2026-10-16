@@ -119,7 +119,14 @@ export function SiteFooter() {
             <ul className="space-y-3 font-manrope text-sm">
               {footerCompanyLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className={linkClass}>
+                  <Link
+                    href={link.href}
+                    // The portal route bundles the whole Firebase SDK (~700 KB).
+                    // Prefetching it from every page's footer made every visit
+                    // download it; load it only when someone actually goes there.
+                    prefetch={link.href.startsWith("/client-portal") ? false : undefined}
+                    className={linkClass}
+                  >
                     {tNav(link.key)}
                   </Link>
                 </li>

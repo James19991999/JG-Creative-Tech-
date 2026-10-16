@@ -5,12 +5,22 @@
  * screens (home, contact, footers).
  */
 
+/**
+ * The ONE place the site's official address lives. Canonical URLs, hreflang,
+ * the sitemap, robots, Open Graph, JSON-LD and OG images all read it, so
+ * moving to a custom domain later is a one-line change: set
+ * NEXT_PUBLIC_SITE_URL in Vercel (or edit the fallback here) and redeploy.
+ */
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://jg-creative-tech.vercel.app"
+).replace(/\/+$/, "");
+
 export const siteConfig = {
   name: "JG Creative Tech",
   fullName: "JG Creative Tech Solution",
   description:
     "Premium digital infrastructure, web development, and growth strategy for Kenyan SMEs.",
-  url: "https://www.jgcreativetech.solutions",
+  url: siteUrl,
   contact: {
     email: "info@jgcreativetechsolution.org",
     legalEmail: "legal@jgcreative.tech",
