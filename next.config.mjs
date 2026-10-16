@@ -41,6 +41,18 @@ const nextConfig = {
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
 
+  // Case studies that were removed from the portfolio. Send anyone with an
+  // old link (search results, shared URLs) to the portfolio instead of a 404.
+  async redirects() {
+    return [
+      {
+        source: "/:locale(en|sw)?/portfolio/:slug(sammy-dylax-logistics|gm-global-ventures|apex-realty)",
+        destination: "/portfolio",
+        permanent: false,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {

@@ -35,6 +35,21 @@ type PortfolioFilterGridProps = {
 export function PortfolioFilterGrid({ projects }: PortfolioFilterGridProps) {
   const [activeFilter, setActiveFilter] = useState<Filter>("All Projects");
 
+  // Only offer filter chips that actually have projects, so a visitor never
+  // clicks a chip and lands on an empty "check back soon" state.
+  const availableFilters = useMemo(
+    () =>
+      filters.filter(
+        (f) =>
+          f === "All Projects" ||
+          // A chip only earns its place if it narrows the list; one that
+          // matches every project would just duplicate "All Projects".
+          (projects.some((p) => matchesFilter(p, f)) &&
+            !projects.every((p) => matchesFilter(p, f)))
+      ),
+    [projects]
+  );
+
   const visibleProjects = useMemo(
     () => projects.filter((project) => matchesFilter(project, activeFilter)),
     [projects, activeFilter]
@@ -42,14 +57,15 @@ export function PortfolioFilterGrid({ projects }: PortfolioFilterGridProps) {
 
   return (
     <>
-      {/* Filter Tabs */}
+      {/* Filter Tabs - hidden when there is nothing to filter between */}
+      {availableFilters.length > 1 && (
       <section className="mb-16">
         <div
           className="flex flex-wrap gap-3"
           role="tablist"
           aria-label="Project category filters"
         >
-          {filters.map((filter) => {
+          {availableFilters.map((filter) => {
             const isActive = activeFilter === filter;
             return (
               <button
@@ -70,6 +86,7 @@ export function PortfolioFilterGrid({ projects }: PortfolioFilterGridProps) {
           })}
         </div>
       </section>
+      )}
 
       {/* Project Grid */}
       <section

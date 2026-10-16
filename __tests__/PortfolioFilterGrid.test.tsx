@@ -62,11 +62,25 @@ describe("PortfolioFilterGrid", () => {
     expect(screen.queryByRole("link", { name: /Sammy Dylax Logistics/ })).not.toBeInTheDocument();
   });
 
-  it("shows an empty state with a contact link when no projects match", async () => {
-    const user = userEvent.setup();
-    render(<PortfolioFilterGrid projects={[]} />);
+  it("hides filter chips that have no projects, so no chip leads to an empty page", () => {
+    render(<PortfolioFilterGrid projects={projects} />);
 
-    await user.click(screen.getByRole("tab", { name: "SaaS" }));
+    expect(screen.getByRole("tab", { name: "All Projects" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "SaaS" })).toBeInTheDocument();
+    // Both fixture projects match "Web Ecosystems", so that chip would not narrow anything.
+    expect(screen.queryByRole("tab", { name: "Web Ecosystems" })).not.toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Branding" })).toBeInTheDocument();
+  });
+
+  it("hides the whole filter row when every project is in the same category", () => {
+    render(<PortfolioFilterGrid projects={[projects[0]]} />);
+
+    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Sammy Dylax Logistics/ })).toBeInTheDocument();
+  });
+
+  it("shows an empty state with a contact link when there are no projects", () => {
+    render(<PortfolioFilterGrid projects={[]} />);
 
     expect(screen.getByText(/No projects in this category yet/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /tell us what you're building/i })).toHaveAttribute(

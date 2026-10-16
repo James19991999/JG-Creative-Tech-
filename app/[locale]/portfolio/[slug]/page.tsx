@@ -74,6 +74,11 @@ export default async function PortfolioCaseStudyPage({ params }: Props) {
     notFound();
   }
 
+  const isProduct = project.kind === "product";
+  const labels = isProduct
+    ? { challenge: "The Problem", approach: "How It Works", outcome: "What You Get", services: "Built With" }
+    : { challenge: "The Challenge", approach: "Our Approach", outcome: "The Outcome", services: "Services Delivered" };
+
   return (
     <>
       <CaseStudyJsonLd project={project} />
@@ -104,6 +109,20 @@ export default async function PortfolioCaseStudyPage({ params }: Props) {
           <p className="text-on-surface-variant text-lg max-w-2xl leading-relaxed">
             {project.summary}
           </p>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-manrope text-sm font-bold text-on-primary transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              Visit live app
+              <span className="material-symbols-outlined text-base" aria-hidden="true">
+                north_east
+              </span>
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          )}
         </section>
 
         {/* Hero Image */}
@@ -136,7 +155,7 @@ export default async function PortfolioCaseStudyPage({ params }: Props) {
         <div className="grid md:grid-cols-3 gap-12 mb-16">
           <section>
             <h2 className="font-newsreader text-xl text-ink font-bold mb-3">
-              The Challenge
+              {labels.challenge}
             </h2>
             <p className="text-on-surface-variant leading-relaxed text-sm">
               {project.challenge}
@@ -144,7 +163,7 @@ export default async function PortfolioCaseStudyPage({ params }: Props) {
           </section>
           <section>
             <h2 className="font-newsreader text-xl text-ink font-bold mb-3">
-              Our Approach
+              {labels.approach}
             </h2>
             <p className="text-on-surface-variant leading-relaxed text-sm">
               {project.approach}
@@ -152,7 +171,7 @@ export default async function PortfolioCaseStudyPage({ params }: Props) {
           </section>
           <section>
             <h2 className="font-newsreader text-xl text-ink font-bold mb-3">
-              The Outcome
+              {labels.outcome}
             </h2>
             <p className="text-on-surface-variant leading-relaxed text-sm">
               {project.outcome}
@@ -163,7 +182,7 @@ export default async function PortfolioCaseStudyPage({ params }: Props) {
         {/* Services used */}
         <div className="mb-20">
           <h2 className="font-newsreader text-xl text-ink font-bold mb-4">
-            Services Delivered
+            {labels.services}
           </h2>
           <ul className="flex flex-wrap gap-3">
             {project.services.map((service) => (

@@ -28,7 +28,7 @@ npm run lint                  # ESLint
 | `/about` | About Us | Reconstructed from Stitch screenshot (no `code.html` in export) |
 | `/solutions` | Solutions | Service bento cards link to deep-dive pages |
 | `/portfolio` | Portfolio | Filterable client-side grid |
-| `/portfolio/[slug]` | Case Study | Static: sammy-dylax-logistics, gm-global-ventures, apex-realty |
+| `/portfolio/[slug]` | Case Study | Static: dispatchflow, orbitos |
 | `/contact` | Contact | Live form → `/api/contact` → Firestore |
 | `/digital-architecture` | Digital Architecture | Sidebar layout, brand label "Architectural Framework" |
 | `/digital-strategy` | Digital Strategy | |

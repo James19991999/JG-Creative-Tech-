@@ -12,6 +12,15 @@ export type PortfolioProject = {
   outcome: string;
   stats: { label: string; value: string }[];
   services: string[];
+  /**
+   * "product" = software JG Creative Tech built and runs itself; the case
+   * study page then uses product wording (The Problem / How It Works /
+   * What You Get / Built With) instead of client-engagement wording.
+   * Defaults to "client".
+   */
+  kind?: "client" | "product";
+  /** Public URL of the live app, shown as a "Visit live app" button. */
+  liveUrl?: string;
 };
 
 /**
@@ -19,81 +28,62 @@ export type PortfolioProject = {
  * /portfolio listing page (card previews) and /portfolio/[slug] (full
  * case study). Keeping this in one place means the listing and detail
  * page can never drift out of sync.
+ *
+ * Copy here only states what the live products themselves say they do -
+ * no invented results or client metrics.
  */
 export const portfolioProjects: PortfolioProject[] = [
   {
-    slug: "sammy-dylax-logistics",
-    name: "Sammy Dylax Logistics",
-    client: "Sammy Dylax",
-    category: "Infrastructure & Custom SaaS",
-    tagline: "Fleet Management • Real-time Tracking",
-    heroImage:
-      "/portfolio/sammy-dylax-logistics.svg",
+    slug: "dispatchflow",
+    name: "DispatchFlow",
+    client: "JG Creative Tech",
+    kind: "product",
+    liveUrl: "https://dispatch-flow-beta.vercel.app",
+    category: "Fleet Operations SaaS",
+    tagline: "Logistics management optimized for growing businesses",
+    heroImage: "/portfolio/dispatchflow.png",
     heroImageAlt:
-      "Sammy Dylax Logistics dashboard interface showing fleet tracking and analytics",
+      "DispatchFlow app icon, a white delivery truck on a blue tile, over a network of route lines",
     summary:
-      "A custom SaaS platform replacing Sammy Dylax's spreadsheet-driven fleet operations with real-time tracking, automated dispatch, and a client-facing delivery portal.",
+      "A dispatcher-first operations console that brings fleet and delivery operations into one hub: live GPS tracking, route optimization, SLA reporting and customer feedback.",
     challenge:
-      "Sammy Dylax was coordinating a growing logistics fleet across Nairobi and Mombasa using shared spreadsheets and WhatsApp groups. Dispatch errors and delayed status updates were costing client trust as the business scaled past its original operating model.",
+      "Growing delivery and logistics businesses often run their fleets across spreadsheets, phone calls and chat groups, which makes it hard to see where every vehicle is or whether delivery promises are being kept.",
     approach:
-      "We engineered a multi-tenant dispatch platform on Next.js and Firebase Firestore, with role-based access for dispatchers, drivers, and clients. Real-time location updates flow through Firestore listeners, and a dedicated client portal gives end customers live shipment visibility without a phone call.",
+      "DispatchFlow puts the dispatcher at the centre: one console to follow vehicles live, plan and optimize routes, and report against service-level targets. It is built with Next.js and Firebase and deployed on Vercel.",
     outcome:
-      "Dispatch time dropped significantly within the first month, and the client-facing portal eliminated the majority of status-check calls into the operations team, freeing staff to focus on exceptions rather than routine updates.",
+      "Small and medium-sized businesses that run delivery or logistics fleets get live GPS tracking, route optimization, SLA reporting and a customer-feedback loop in a single hub, available as a live app.",
     stats: [
-      { label: "Dispatch Time", value: "-40%" },
-      { label: "Status Calls", value: "-65%" },
-      { label: "Fleet Visibility", value: "Real-time" },
+      { label: "Live Tracking", value: "GPS" },
+      { label: "Routing", value: "Optimized" },
+      { label: "Reporting", value: "SLA" },
     ],
-    services: ["Custom SaaS", "Firebase Firestore", "Role-Based Access", "Client Portal"],
+    services: ["Next.js", "Firebase", "Live GPS Tracking", "Route Optimization", "SLA Reporting"],
   },
   {
-    slug: "gm-global-ventures",
-    name: "GM Global Ventures",
-    client: "GM Global",
-    category: "Brand Identity & Web Ecosystem",
-    tagline: "Cross-continental venture capital representation",
-    heroImage:
-      "/portfolio/gm-global-ventures.svg",
+    slug: "orbitos",
+    name: "OrbitOS",
+    client: "JG Creative Tech",
+    kind: "product",
+    liveUrl: "https://orbit-os-coral.vercel.app",
+    category: "Remote Operations SaaS",
+    tagline: "The distributed operating system for remote-first companies",
+    heroImage: "/portfolio/orbitos.png",
     heroImageAlt:
-      "Minimalist luxury brand stationery and digital devices for GM Global Ventures",
+      "OrbitOS app icon, a ringed planet with a green moon on a blue tile, surrounded by orbit rings",
     summary:
-      "A complete brand identity and web ecosystem for a venture capital firm operating between Nairobi and international markets, built to read as credible to institutional investors on both continents.",
+      "A single calm cockpit for founders and operations leaders to track team health, runway, sprints, time zones, culture and compliance across the cities where their team works.",
     challenge:
-      "GM Global needed a digital presence that could stand alongside established global venture firms while clearly communicating its East African market expertise — without looking like a regional add-on to a Western template.",
+      "Remote-first companies spread across cities and time zones tend to keep their health signals, runway, schedules and compliance evidence in separate tools, so no one has a single, trustworthy picture of the company.",
     approach:
-      "We led with editorial-grade typography and a restrained navy-and-cream palette, then built the supporting site on Next.js with a CMS-driven portfolio of fund investments. Every page was designed to read equally well to a Nairobi founder and a London limited partner.",
+      "OrbitOS combines an executive dashboard with a Company Health Index, sprint and runway tracking, time-zone scheduling with an overlap finder, team-culture tools, and SOC 2, GDPR, ISO 27001 and HIPAA control tracking in one workspace. It is built for Kenya and beyond, with M-Pesa and card payments, KRA eTIMS e-invoicing, and English, Kiswahili and French.",
     outcome:
-      "The rebrand became the firm's primary credibility asset in fundraising conversations, and the new site now serves as the canonical reference point investors are pointed to during due diligence.",
+      "Teams get one place to run sprints and runway, schedule across time zones, keep culture rituals going and stay audit-ready, with PDF and CSV reports and scheduled email digests. Plans range from small teams getting organized to regulated, multi-entity organizations.",
     stats: [
-      { label: "Markets Served", value: "2 Continents" },
-      { label: "Brand Refresh", value: "Complete" },
-      { label: "Portfolio Pages", value: "CMS-driven" },
+      { label: "Compliance Frameworks", value: "4" },
+      { label: "Languages", value: "3" },
+      { label: "Payments", value: "M-Pesa + Card" },
     ],
-    services: ["Brand Identity", "Editorial Design", "Next.js", "Headless CMS"],
-  },
-  {
-    slug: "apex-realty",
-    name: "Apex Realty",
-    client: "Apex Realty",
-    category: "Property Portal",
-    tagline: "Modern listings platform for the Nairobi property market",
-    heroImage:
-      "/portfolio/apex-realty.svg",
-    heroImageAlt: "Modern glass office building facade representing Apex Realty",
-    summary:
-      "A searchable property listings portal built to replace static PDF brochures with a fast, filterable browsing experience for prospective tenants and buyers.",
-    challenge:
-      "Apex Realty's listings lived in PDFs emailed on request, making it impossible for prospects to self-serve or compare properties without contacting an agent first — losing leads who wanted to browse on their own time.",
-    approach:
-      "We built a filterable listings portal with map-based search, image galleries optimized for fast mobile loading, and an inquiry flow that routes directly to the right agent based on property and location.",
-    outcome:
-      "Prospective tenants can now browse and shortlist independently, and inbound inquiries arrive pre-qualified with the specific property already identified, shortening the sales cycle.",
-    stats: [
-      { label: "Self-Serve Browsing", value: "Enabled" },
-      { label: "Inquiry Routing", value: "Automated" },
-      { label: "Mobile Load Time", value: "<2s" },
-    ],
-    services: ["Property Portal", "Map Search", "Lead Routing", "Performance Optimization"],
+    services: ["Supabase", "M-Pesa & Card Payments", "KRA eTIMS", "Compliance Tracking", "Multilingual"],
   },
 ];
 
