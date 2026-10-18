@@ -60,6 +60,7 @@ export default function CookiePolicyPage() {
             <div className="md:col-span-4 flex items-center justify-center">
               <div className="relative w-full aspect-square rounded-xl overflow-hidden bg-surface-container shadow-sm">
                 <ArchitecturalArt
+                  fit="square"
                   variant="planes"
                   label="Abstract illustration of overlapping architectural planes"
                   className="absolute inset-0 w-full h-full opacity-80"

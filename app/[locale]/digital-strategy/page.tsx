@@ -72,8 +72,9 @@ export default function DigitalStrategyPage() {
             <div className="relative">
               <div className="relative aspect-[4/5] rounded-xl overflow-hidden shadow-2xl shadow-primary/10">
                 <ArchitecturalArt
-                  variant="network"
-                  label="Abstract illustration of connected strategic nodes"
+                  fit="tall"
+                  variant="growth"
+                  label="Illustration of rising bars with a trend line and a target, representing growth strategy"
                   className="absolute inset-0 w-full h-full"
                 />
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
@@ -188,6 +189,7 @@ export default function DigitalStrategyPage() {
                 <div className="space-y-4">
                   <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg">
                     <ArchitecturalArt
+                      fit="square"
                       variant="tower"
                       label="Abstract illustration of a building elevation"
                       className="absolute inset-0 w-full h-full"
@@ -195,6 +197,7 @@ export default function DigitalStrategyPage() {
                   </div>
                   <div className="relative aspect-[3/4] rounded-xl overflow-hidden shadow-lg">
                     <ArchitecturalArt
+                      fit="tall"
                       variant="planes"
                       label="Abstract illustration of overlapping architectural planes"
                       className="absolute inset-0 w-full h-full"
@@ -204,6 +207,7 @@ export default function DigitalStrategyPage() {
                 <div className="pt-12 space-y-4">
                   <div className="relative aspect-[3/4] rounded-xl overflow-hidden shadow-lg">
                     <ArchitecturalArt
+                      fit="tall"
                       variant="network"
                       label="Abstract illustration of connected data nodes"
                       className="absolute inset-0 w-full h-full"
@@ -211,8 +215,9 @@ export default function DigitalStrategyPage() {
                   </div>
                   <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg">
                     <ArchitecturalArt
-                      variant="planes"
-                      label="Abstract illustration of overlapping architectural planes"
+                      fit="square"
+                      variant="brand"
+                      label="Illustration of a brand system with swatches and a type specimen"
                       className="absolute inset-0 w-full h-full"
                     />
                   </div>

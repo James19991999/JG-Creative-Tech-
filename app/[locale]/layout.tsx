@@ -123,14 +123,8 @@ export default async function LocaleLayout({
           href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&display=swap"
           suppressHydrationWarning
         />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font -- Material Symbols icon font, same rationale as above */}
-        <link
-          data-font-css
-          rel="stylesheet"
-          media="print"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
-          suppressHydrationWarning
-        />
+        {/* Icon font is self-hosted (see globals.css @font-face); preload so icons are there on first paint. */}
+        <link rel="preload" href="/fonts/material-symbols-subset.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script
           dangerouslySetInnerHTML={{
             __html:
@@ -143,12 +137,7 @@ export default async function LocaleLayout({
             rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&display=swap"
           />
-          {/* eslint-disable-next-line @next/next/no-page-custom-font -- noscript fallback for the same fonts */}
-          <link
-            rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
-          />
-        </noscript>
+</noscript>
         <JsonLd />
         <Script
           id="theme-init"

@@ -51,11 +51,7 @@ export default function ClientPortalRootLayout({
           href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&display=swap"
           rel="stylesheet"
         />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font -- see app/[locale]/layout.tsx */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-          rel="stylesheet"
-        />
+        <link rel="preload" href="/fonts/material-symbols-subset.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <Script
           id="theme-init"
           strategy="beforeInteractive"

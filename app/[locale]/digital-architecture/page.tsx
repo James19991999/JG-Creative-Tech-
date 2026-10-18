@@ -102,6 +102,7 @@ export default function DigitalArchitecturePage() {
           <div className="absolute right-0 top-0 w-1/2 h-full hidden lg:block opacity-20">
             <ArchitecturalArt
               variant="tower"
+              fit="tall"
               label="Abstract illustration of a stacked building elevation"
               className="absolute inset-0 w-full h-full grayscale"
             />

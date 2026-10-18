@@ -68,6 +68,13 @@ const nextConfig = {
           { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],
       },
+      // Self-hosted icon font: cache for 30 days, refresh quietly in the background.
+      {
+        source: "/fonts/(.*)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" },
+        ],
+      },
       // Cache favicon/icons for a day (OG images are handled by Next's
       // own file-convention route caching, not this rule)
       {

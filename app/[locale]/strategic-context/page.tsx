@@ -84,6 +84,7 @@ export default function StrategicContextPage() {
             </div>
             <div className="relative rounded-xl overflow-hidden aspect-[4/5] hidden lg:block whisper-shadow">
               <ArchitecturalArt
+                  fit="tall"
                 variant="planes"
                 label="Abstract illustration of overlapping architectural planes over a blueprint grid"
                 className="absolute inset-0 w-full h-full"

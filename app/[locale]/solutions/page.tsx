@@ -78,6 +78,14 @@ export default async function SolutionsPage({ params }: Props) {
                 <p className="text-on-surface-variant leading-relaxed max-w-lg mb-8">
                   {t("webDevDesc")}
                 </p>
+                <div className="relative mb-8 h-72 w-full rounded-lg overflow-hidden ghost-border">
+                  <ArchitecturalArt
+                    fit="square"
+                    variant="browser"
+                    label="Illustration of a web page being built, with a page layout and a code snippet"
+                    className="absolute inset-0 w-full h-full"
+                  />
+                </div>
                 <div className="mt-auto">
                   <ul className="flex flex-wrap gap-3 text-xs font-bold uppercase tracking-tighter text-on-surface-variant mb-6">
                     <li className="bg-surface-container px-3 py-1 rounded">Next.js</li>
@@ -118,10 +126,10 @@ export default async function SolutionsPage({ params }: Props) {
                   </span>
                 </Link>
               </div>
-              <div className="relative mt-12 h-32 w-full rounded-lg overflow-hidden grayscale opacity-40">
+              <div className="relative mt-8 h-44 w-full rounded-lg overflow-hidden ring-1 ring-white/20">
                 <ArchitecturalArt
-                  variant="network"
-                  label="Abstract illustration of connected nodes"
+                  variant="brand"
+                  label="Illustration of a brand system: colour swatches, a type specimen and layout guides"
                   className="absolute inset-0 w-full h-full"
                 />
               </div>
@@ -169,15 +177,12 @@ export default async function SolutionsPage({ params }: Props) {
                   </span>
                 </Link>
               </div>
-              <div className="flex-1 w-full h-48 md:h-full bg-white rounded-xl shadow-sm p-4 flex flex-col gap-3">
-                <div className="h-2 w-3/4 bg-surface-container rounded" />
-                <div className="h-2 w-full bg-surface-container rounded" />
-                <div className="h-2 w-5/6 bg-secondary/10 rounded" />
-                <div className="mt-4 flex gap-2">
-                  <div className="w-8 h-8 rounded-full bg-primary-container" />
-                  <div className="w-8 h-8 rounded-full bg-secondary" />
-                  <div className="w-8 h-8 rounded-full bg-on-tertiary-container" />
-                </div>
+              <div className="relative flex-1 w-full h-48 md:h-full min-h-[12rem] rounded-xl overflow-hidden shadow-sm">
+                <ArchitecturalArt
+                  variant="path"
+                  label="Illustration of a stepped route up to a goal flag, representing a team growing its skills"
+                  className="absolute inset-0 w-full h-full"
+                />
               </div>
             </div>
           </div>

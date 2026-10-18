@@ -11,6 +11,22 @@
   no layout shift. Lives in the components layer so Tailwind size
   utilities (text-sm, text-2xl ...) still override font-size.
 */
+/*
+  Self-hosted icon font (public/fonts/material-symbols-subset.woff2, built by
+  scripts/build-icon-font.py - only the icons the site uses, ~15 KB). Replaces
+  the Google Fonts request, whose failure left empty boxes / raw icon names.
+  font-display: block holds the glyph slot invisibly for the first instant
+  instead of flashing the icon's name. FILL stays variable so inline
+  font-variation-settings: 'FILL' 1 (filled icons) keeps working.
+*/
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("/fonts/material-symbols-subset.woff2") format("woff2");
+}
+
 @layer components {
   .material-symbols-outlined {
     font-family: "Material Symbols Outlined";
