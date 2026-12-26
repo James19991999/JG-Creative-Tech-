@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { safeJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -75,6 +76,16 @@ export default async function FaqPage({ params }: Props) {
             {t("subtitle")}
           </p>
         </section>
+
+        <div className="relative overflow-hidden rounded-2xl whisper-shadow ghost-border mb-12 aspect-[16/9] md:aspect-[21/9]">
+            <Image
+              src="/images/photos/laptop-desk-16x9.webp"
+              alt="A laptop, phone and notes on a tidy desk"
+              fill
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-cover"
+            />
+          </div>
 
         {/* Native <details>/<summary> - correct keyboard support and
             screen reader expanded/collapsed announcement built into

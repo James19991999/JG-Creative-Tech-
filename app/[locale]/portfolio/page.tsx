@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -42,6 +43,15 @@ export default function PortfolioPage() {
               </span>
             </div>
           </div>
+          <div className="relative overflow-hidden rounded-2xl whisper-shadow ghost-border mt-12 aspect-[16/9] md:aspect-[2/1]">
+              <Image
+                src="/images/art/orbit-16x9.webp"
+                alt="Illustration of a glowing planet with orbiting satellites, representing our connected product ecosystem"
+                fill
+                sizes="(max-width: 1280px) 100vw, 1216px"
+                className="object-cover"
+              />
+            </div>
         </section>
 
         <PortfolioFilterGrid projects={portfolioProjects} />

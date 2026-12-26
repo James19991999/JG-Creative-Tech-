@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site-config";
 
@@ -65,6 +66,15 @@ export default function TermsOfServicePage() {
               </div>
             </div>
           </div>
+          <div className="relative overflow-hidden rounded-2xl whisper-shadow ghost-border mt-10 aspect-[16/9] md:aspect-[21/9]">
+              <Image
+                src="/images/art/planes-squares-16x10.webp"
+                alt="Abstract illustration of overlapping architectural planes over a blueprint grid"
+                fill
+                sizes="(max-width: 1280px) 100vw, 1216px"
+                className="object-cover"
+              />
+            </div>
         </section>
 
         {/* Asymmetric Content Layout */}

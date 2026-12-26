@@ -45,28 +45,42 @@ export default async function AboutPage({ params }: Props) {
           <h1 className="text-5xl md:text-6xl font-newsreader text-ink font-bold leading-tight mb-8">
             {t("heroTitle")}
           </h1>
-          <div className="relative aspect-video rounded-xl overflow-hidden whisper-shadow ghost-border max-w-2xl mx-auto">
+          <div className="relative aspect-video rounded-xl overflow-hidden whisper-shadow ghost-border max-w-4xl mx-auto">
             <Image
-                src="/images/art/planes-squares-16x10.webp"
-                alt="Abstract illustration of overlapping architectural planes over a blueprint grid, symbolizing the Digital Architect philosophy"
+                src="/images/art/devices-16x9.webp"
+                alt="The JG Creative Tech website shown on a phone, a laptop and a tablet, representing our responsive digital builds"
                 fill
-                sizes="(max-width: 768px) 100vw, 672px"
+                priority
+                sizes="(max-width: 768px) 100vw, 896px"
                 className="object-cover"
               />
           </div>
         </section>
 
         {/* Story */}
-        <section className="px-6 md:px-8 max-w-3xl mx-auto mb-24">
-          <h2 className="text-3xl font-newsreader text-ink font-bold mb-6 italic">
-            {t("storyTitle")}
-          </h2>
-          <p className="text-lg text-on-surface-variant leading-relaxed mb-4">
-            {t("storyPara1")}
-          </p>
-          <p className="text-lg text-on-surface-variant leading-relaxed">
-            {t("storyPara2")}
-          </p>
+        <section className="px-6 md:px-8 max-w-5xl mx-auto mb-24">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl font-newsreader text-ink font-bold mb-6 italic">
+                {t("storyTitle")}
+              </h2>
+              <p className="text-lg text-on-surface-variant leading-relaxed mb-4">
+                {t("storyPara1")}
+              </p>
+              <p className="text-lg text-on-surface-variant leading-relaxed">
+                {t("storyPara2")}
+              </p>
+            </div>
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden whisper-shadow ghost-border">
+              <Image
+                src="/images/photos/handshake-16x9.webp"
+                alt="Two professionals shaking hands, representing the partnerships we build with our clients"
+                fill
+                sizes="(max-width: 768px) 100vw, 480px"
+                className="object-cover object-[55%_50%]"
+              />
+            </div>
+          </div>
         </section>
 
         {/* Core Values */}

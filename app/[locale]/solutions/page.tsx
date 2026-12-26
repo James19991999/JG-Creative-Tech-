@@ -229,6 +229,18 @@ export default async function SolutionsPage({ params }: Props) {
         </section>
 
         {/* CTA Section */}
+        <section className="px-6 py-16 max-w-5xl mx-auto">
+          <div className="relative overflow-hidden rounded-2xl whisper-shadow ghost-border aspect-[16/9]">
+              <Image
+                src="/images/art/devices-16x9.webp"
+                alt="The JG Creative Tech website on a phone, a laptop and a tablet"
+                fill
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                className="object-cover"
+              />
+            </div>
+        </section>
+
         <section className="py-24 px-6 text-center bg-surface-container-lowest">
           <div className="max-w-2xl mx-auto">
             <h2 className="font-headline text-5xl text-ink leading-tight mb-8">

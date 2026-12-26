@@ -135,6 +135,15 @@ export default async function HomePage({ params }: Props) {
                 </div>
               </div>
             </div>
+            <div className="relative mt-16 aspect-[16/9] md:aspect-[2/1] overflow-hidden rounded-2xl whisper-shadow ghost-border">
+              <Image
+                src="/images/art/hero-16x9.webp"
+                alt="Illustration of a business website on a laptop and phone beside a glowing planet, representing digital infrastructure built to scale"
+                fill
+                sizes="(max-width: 1280px) 100vw, 1216px"
+                className="object-cover"
+              />
+            </div>
           </div>
         </section>
 
