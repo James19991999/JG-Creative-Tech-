@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { ContactForm } from "@/components/ContactForm";
-import { ArchitecturalArt } from "@/components/ArchitecturalArt";
+import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
 
 type Props = {
@@ -95,11 +95,13 @@ export default async function ContactPage({ params }: Props) {
 
         {/* Visual Anchor */}
         <div className="relative w-full h-48 rounded-2xl overflow-hidden bg-surface-container-high">
-          <ArchitecturalArt
-            variant="tower"
-            label="Abstract illustration of a building elevation"
-            className="absolute inset-0 w-full h-full"
-          />
+          <Image
+                src="/images/photos/handshake-hands-wide.webp"
+                alt="Two professionals shaking hands after agreeing a project"
+                fill
+                sizes="(max-width: 768px) 100vw, 40vw"
+                className="object-cover"
+              />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
           <div className="absolute bottom-4 left-4 text-white">
             <p className="text-[10px] font-bold tracking-widest uppercase mb-1">

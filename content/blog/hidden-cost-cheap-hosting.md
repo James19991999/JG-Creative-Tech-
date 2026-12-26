@@ -4,6 +4,8 @@ description: "Shared hosting looks like the safe budget choice. Here's what it a
 date: "2026-04-10"
 author: "JG Creative Tech Solution"
 category: "Technical"
+cover: "/images/blog/hosting.webp"
+coverAlt: "Illustration of stacked servers with an uptime badge"
 ---
 
 Shared hosting is usually the first thing a new business buys, and

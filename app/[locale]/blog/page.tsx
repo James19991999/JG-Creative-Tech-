@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { safeJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
@@ -59,6 +60,17 @@ export default function BlogIndexPage() {
                 href={`/blog/${post.slug}`}
                 className="group block bg-surface-container-lowest p-8 rounded-2xl whisper-shadow ghost-border hover:bg-surface-container transition-colors"
               >
+                {post.cover && (
+                  <div className="relative mb-6 aspect-[1200/630] overflow-hidden rounded-xl">
+                    <Image
+                      src={post.cover}
+                      alt={post.coverAlt ?? ""}
+                      fill
+                      sizes="(max-width: 768px) 90vw, 768px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                )}
                 <div className="flex items-center gap-3 mb-3 text-xs font-manrope font-bold uppercase tracking-widest">
                   <span className="text-accent">
                     {post.category}

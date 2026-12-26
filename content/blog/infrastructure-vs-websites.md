@@ -4,6 +4,8 @@ description: "A website that looks good in a pitch deck and a system that surviv
 date: "2026-02-14"
 author: "JG Creative Tech Solution"
 category: "Strategy"
+cover: "/images/blog/infrastructure.webp"
+coverAlt: "Illustration of a web page connected to a database, cloud and security layer"
 ---
 
 Most small business owners in Nairobi have been sold a website at some

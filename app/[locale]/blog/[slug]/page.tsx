@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { safeJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
@@ -106,6 +107,19 @@ export default async function BlogPostPage({ params }: Props) {
         <h1 className="font-newsreader text-4xl md:text-5xl text-ink font-semibold leading-tight mb-8">
           {post.title}
         </h1>
+
+        {post.cover && (
+          <div className="relative mb-10 aspect-[1200/630] overflow-hidden rounded-2xl whisper-shadow">
+            <Image
+              src={post.cover}
+              alt={post.coverAlt ?? ""}
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-cover"
+            />
+          </div>
+        )}
 
         <article
           className="prose-blog max-w-none"

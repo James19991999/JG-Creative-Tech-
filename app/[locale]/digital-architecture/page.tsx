@@ -3,7 +3,7 @@ import { Sidebar, type SidebarItem } from "@/components/layout/Sidebar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { Button } from "@/components/ui/Button";
-import { ArchitecturalArt } from "@/components/ArchitecturalArt";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Digital Architecture",
@@ -100,12 +100,14 @@ export default function DigitalArchitecturePage() {
             </div>
           </div>
           <div className="absolute right-0 top-0 w-1/2 h-full hidden lg:block opacity-20">
-            <ArchitecturalArt
-              variant="tower"
-              fit="tall"
-              label="Abstract illustration of a stacked building elevation"
-              className="absolute inset-0 w-full h-full grayscale"
-            />
+            <Image
+                src="/images/art/tower-squares-3x4.webp"
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes="50vw"
+                className="object-cover object-top"
+              />
           </div>
         </section>
 

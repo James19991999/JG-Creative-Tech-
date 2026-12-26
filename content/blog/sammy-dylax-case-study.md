@@ -4,6 +4,8 @@ description: "How Sammy Dylax Logistics moved off spreadsheets and WhatsApp grou
 date: "2026-03-02"
 author: "JG Creative Tech Solution"
 category: "Case Study"
+cover: "/images/blog/dispatch.webp"
+coverAlt: "Illustration of a live fleet-tracking route between two stops"
 ---
 
 Sammy Dylax Logistics is a Nairobi-to-Mombasa fleet operation that

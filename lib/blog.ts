@@ -12,6 +12,9 @@ export type BlogPostMeta = {
   author: string;
   category: string;
   readingTimeMinutes: number;
+  /** Optional cover picture (path under /public) and its alt text. */
+  cover?: string;
+  coverAlt?: string;
 };
 
 export type BlogPost = BlogPostMeta & {
@@ -130,6 +133,8 @@ export function getAllPosts(): BlogPostMeta[] {
       author: (data.author as string) ?? "JG Creative Tech Solution",
       category: data.category as string,
       readingTimeMinutes: computeReadingTime(content),
+      cover: typeof data.cover === "string" ? data.cover : undefined,
+      coverAlt: typeof data.coverAlt === "string" ? data.coverAlt : undefined,
     };
   });
 
@@ -151,6 +156,8 @@ export function getPostBySlug(slug: string): BlogPost | null {
     author: (data.author as string) ?? "JG Creative Tech Solution",
     category: data.category as string,
     readingTimeMinutes: computeReadingTime(content),
+    cover: typeof data.cover === "string" ? data.cover : undefined,
+    coverAlt: typeof data.coverAlt === "string" ? data.coverAlt : undefined,
     html: renderMarkdown(content),
   };
 }

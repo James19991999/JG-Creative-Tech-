@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CookiePreferences } from "@/components/CookiePreferences";
 import { ClearStorageButton } from "@/components/ClearStorageButton";
-import { ArchitecturalArt } from "@/components/ArchitecturalArt";
+import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -59,12 +59,13 @@ export default function CookiePolicyPage() {
             </div>
             <div className="md:col-span-4 flex items-center justify-center">
               <div className="relative w-full aspect-square rounded-xl overflow-hidden bg-surface-container shadow-sm">
-                <ArchitecturalArt
-                  fit="square"
-                  variant="planes"
-                  label="Abstract illustration of overlapping architectural planes"
-                  className="absolute inset-0 w-full h-full opacity-80"
-                />
+                <Image
+                src="/images/art/cookie-drapery-1x1.webp"
+                alt="Illustration of a shield with a cookie and a tick, over soft drapery"
+                fill
+                sizes="(max-width: 768px) 90vw, 33vw"
+                className="object-cover"
+              />
               </div>
             </div>
           </div>
@@ -89,10 +90,12 @@ export default function CookiePolicyPage() {
           </div>
           <div className="relative">
             <div className="relative aspect-video rounded-xl overflow-hidden shadow-2xl">
-              <ArchitecturalArt
-                variant="tower"
-                label="Abstract illustration of a stacked building elevation"
-                className="absolute inset-0 w-full h-full"
+              <Image
+                src="/images/art/tower-squares-16x10.webp"
+                alt="Abstract illustration of a stacked tower over layered planes"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
               />
             </div>
             <div className="absolute -bottom-4 -left-4 bg-on-tertiary-fixed-variant text-white px-4 py-2 rounded-lg text-xs font-bold font-manrope uppercase">

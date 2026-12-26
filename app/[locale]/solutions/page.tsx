@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { Button } from "@/components/ui/Button";
-import { ArchitecturalArt } from "@/components/ArchitecturalArt";
+import Image from "next/image";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -79,12 +79,13 @@ export default async function SolutionsPage({ params }: Props) {
                   {t("webDevDesc")}
                 </p>
                 <div className="relative mb-8 h-72 w-full rounded-lg overflow-hidden ghost-border">
-                  <ArchitecturalArt
-                    fit="square"
-                    variant="browser"
-                    label="Illustration of a web page being built, with a page layout and a code snippet"
-                    className="absolute inset-0 w-full h-full"
-                  />
+                  <Image
+                src="/images/photos/laptop-desk-wide.webp"
+                alt="Laptop on a clean desk with a phone and books, ready for a web build"
+                fill
+                sizes="(max-width: 768px) 100vw, 60vw"
+                className="object-cover"
+              />
                 </div>
                 <div className="mt-auto">
                   <ul className="flex flex-wrap gap-3 text-xs font-bold uppercase tracking-tighter text-on-surface-variant mb-6">
@@ -127,11 +128,13 @@ export default async function SolutionsPage({ params }: Props) {
                 </Link>
               </div>
               <div className="relative mt-8 h-44 w-full rounded-lg overflow-hidden ring-1 ring-white/20">
-                <ArchitecturalArt
-                  variant="brand"
-                  label="Illustration of a brand system: colour swatches, a type specimen and layout guides"
-                  className="absolute inset-0 w-full h-full"
-                />
+                <Image
+                src="/images/art/brand-16x10.webp"
+                alt="Illustration of a brand system: colour swatches, a type specimen and layout guides"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover"
+              />
               </div>
             </div>
             {/* Growth Marketing */}
@@ -178,11 +181,13 @@ export default async function SolutionsPage({ params }: Props) {
                 </Link>
               </div>
               <div className="relative flex-1 w-full h-48 md:h-full min-h-[12rem] rounded-xl overflow-hidden shadow-sm">
-                <ArchitecturalArt
-                  variant="path"
-                  label="Illustration of a stepped route up to a goal flag, representing a team growing its skills"
-                  className="absolute inset-0 w-full h-full"
-                />
+                <Image
+                src="/images/art/path-16x10.webp"
+                alt="Illustration of a stepped route up to a goal flag, representing a team growing its skills"
+                fill
+                sizes="(max-width: 768px) 100vw, 40vw"
+                className="object-cover"
+              />
               </div>
             </div>
           </div>

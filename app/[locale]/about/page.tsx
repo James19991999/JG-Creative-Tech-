@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Button } from "@/components/ui/Button";
-import { ArchitecturalArt } from "@/components/ArchitecturalArt";
+import Image from "next/image";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -46,11 +46,13 @@ export default async function AboutPage({ params }: Props) {
             {t("heroTitle")}
           </h1>
           <div className="relative aspect-video rounded-xl overflow-hidden whisper-shadow ghost-border max-w-2xl mx-auto">
-            <ArchitecturalArt
-              variant="planes"
-              label="Abstract illustration of overlapping architectural planes over a blueprint grid, symbolizing the Digital Architect philosophy"
-              className="w-full h-full"
-            />
+            <Image
+                src="/images/art/planes-squares-16x10.webp"
+                alt="Abstract illustration of overlapping architectural planes over a blueprint grid, symbolizing the Digital Architect philosophy"
+                fill
+                sizes="(max-width: 768px) 100vw, 672px"
+                className="object-cover"
+              />
           </div>
         </section>
 

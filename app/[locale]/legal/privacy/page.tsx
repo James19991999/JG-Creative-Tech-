@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PrivacyContactForm } from "@/components/PrivacyContactForm";
-import { ArchitecturalArt } from "@/components/ArchitecturalArt";
+import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -231,11 +231,13 @@ export default function PrivacyPolicyPage() {
             </div>
             <div className="relative">
               <div className="relative rounded-2xl w-full h-80 overflow-hidden">
-                <ArchitecturalArt
-                  variant="network"
-                  label="Abstract illustration of connected data nodes"
-                  className="absolute inset-0 w-full h-full"
-                />
+                <Image
+                src="/images/art/network-marble-4x3.webp"
+                alt="Abstract illustration of connected data nodes over a marble texture"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
               </div>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { StrategicContextForm } from "@/components/StrategicContextForm";
-import { ArchitecturalArt } from "@/components/ArchitecturalArt";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Strategic Context | Discovery Session",
@@ -83,11 +83,12 @@ export default function StrategicContextPage() {
               </p>
             </div>
             <div className="relative rounded-xl overflow-hidden aspect-[4/5] hidden lg:block whisper-shadow">
-              <ArchitecturalArt
-                  fit="tall"
-                variant="planes"
-                label="Abstract illustration of overlapping architectural planes over a blueprint grid"
-                className="absolute inset-0 w-full h-full"
+              <Image
+                src="/images/photos/flatlay-4x5.webp"
+                alt="A phone, notebook and pen laid out on a white desk"
+                fill
+                sizes="40vw"
+                className="object-cover"
               />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6">

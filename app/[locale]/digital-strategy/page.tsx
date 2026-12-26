@@ -3,7 +3,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { Button } from "@/components/ui/Button";
-import { ArchitecturalArt } from "@/components/ArchitecturalArt";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Digital Strategy",
@@ -71,12 +71,13 @@ export default function DigitalStrategyPage() {
             </div>
             <div className="relative">
               <div className="relative aspect-[4/5] rounded-xl overflow-hidden shadow-2xl shadow-primary/10">
-                <ArchitecturalArt
-                  fit="tall"
-                  variant="growth"
-                  label="Illustration of rising bars with a trend line and a target, representing growth strategy"
-                  className="absolute inset-0 w-full h-full"
-                />
+                <Image
+                src="/images/art/growth-3x4.webp"
+                alt="Illustration of rising bars with a trend line and a target, representing growth strategy"
+                fill
+                sizes="(max-width: 768px) 90vw, 45vw"
+                className="object-cover"
+              />
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
               </div>
               <div className="absolute -bottom-8 -left-8 bg-surface-container-lowest p-8 rounded-xl shadow-2xl max-w-xs hidden lg:block">
@@ -188,38 +189,42 @@ export default function DigitalStrategyPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-4">
                   <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg">
-                    <ArchitecturalArt
-                      fit="square"
-                      variant="tower"
-                      label="Abstract illustration of a building elevation"
-                      className="absolute inset-0 w-full h-full"
-                    />
+                    <Image
+                src="/images/photos/seo-notes-1x1.webp"
+                alt="SEO planning sticky notes beside a keyboard: site architecture, on-page and off-page, ranking"
+                fill
+                sizes="(max-width: 768px) 45vw, 22vw"
+                className="object-cover"
+              />
                   </div>
                   <div className="relative aspect-[3/4] rounded-xl overflow-hidden shadow-lg">
-                    <ArchitecturalArt
-                      fit="tall"
-                      variant="planes"
-                      label="Abstract illustration of overlapping architectural planes"
-                      className="absolute inset-0 w-full h-full"
-                    />
+                    <Image
+                src="/images/photos/designers-3x4.webp"
+                alt="Designers sketching an app layout on a tablet during a planning session"
+                fill
+                sizes="(max-width: 768px) 45vw, 22vw"
+                className="object-cover"
+              />
                   </div>
                 </div>
                 <div className="pt-12 space-y-4">
                   <div className="relative aspect-[3/4] rounded-xl overflow-hidden shadow-lg">
-                    <ArchitecturalArt
-                      fit="tall"
-                      variant="network"
-                      label="Abstract illustration of connected data nodes"
-                      className="absolute inset-0 w-full h-full"
-                    />
+                    <Image
+                src="/images/art/network-marble-3x4.webp"
+                alt="Abstract illustration of connected data nodes over a marble texture"
+                fill
+                sizes="(max-width: 768px) 45vw, 22vw"
+                className="object-cover"
+              />
                   </div>
                   <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg">
-                    <ArchitecturalArt
-                      fit="square"
-                      variant="brand"
-                      label="Illustration of a brand system with swatches and a type specimen"
-                      className="absolute inset-0 w-full h-full"
-                    />
+                    <Image
+                src="/images/photos/seo-hands-1x1.webp"
+                alt="A hand gesturing at a glowing SEO icon above a laptop keyboard"
+                fill
+                sizes="(max-width: 768px) 45vw, 22vw"
+                className="object-cover"
+              />
                   </div>
                 </div>
               </div>

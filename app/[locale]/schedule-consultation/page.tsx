@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BookingForm } from "@/components/BookingForm";
 import { Logo } from "@/components/Logo";
-import { ArchitecturalArt } from "@/components/ArchitecturalArt";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Select a Consultation Time",
@@ -61,11 +61,13 @@ export default function ScheduleConsultationPage() {
         {/* Extra Content: Trust Section (Asymmetric) */}
         <section className="mt-24 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="relative rounded-xl overflow-hidden h-[400px]">
-            <ArchitecturalArt
-              variant="planes"
-              label="Abstract illustration of overlapping architectural planes"
-              className="absolute inset-0 w-full h-full"
-            />
+            <Image
+                src="/images/art/schedule-4x3.webp"
+                alt="Illustration of a booking calendar and a video call"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent" />
             <div className="absolute bottom-8 left-8 right-8">
               <p className="text-white font-newsreader text-2xl leading-tight">

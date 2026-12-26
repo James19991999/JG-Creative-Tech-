@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
+import Image from "next/image";
 import { Logo } from "@/components/Logo";
 
 export const metadata: Metadata = {
@@ -14,6 +15,8 @@ const experiments = [
     status: "In-Lab",
     statusClass: "bg-secondary-container text-on-secondary-container",
     icon: "science",
+    image: "/images/art/dispatch-16x10.webp",
+    imageAlt: "Illustration of a live fleet-tracking route with trucks between two stops",
     title: "AI-Driven Logistics Optimization",
     description:
       "Leveraging neural networks to solve last-mile delivery challenges in high-density urban areas.",
@@ -22,6 +25,8 @@ const experiments = [
     status: "Beta",
     statusClass: "bg-tertiary-fixed text-on-tertiary-fixed-variant",
     icon: "token",
+    image: "/images/art/chain-16x10.webp",
+    imageAlt: "Illustration of linked supply-chain steps: farm, transport, security and verified delivery",
     title: "Blockchain for Local Supply Chains",
     description:
       "Securing transparency for agricultural exports through decentralized ledger protocols.",
@@ -30,11 +35,11 @@ const experiments = [
     status: "Proof of Concept",
     statusClass: "bg-surface-container-highest text-on-surface-variant",
     icon: "precision_manufacturing",
+    image: "/images/art/edge-16x10.webp",
+    imageAlt: "Illustration of a central edge chip connected to remote sensors",
     title: "Edge-Computing for Rural IoT",
     description:
       "Reducing latency in remote sensing networks through localized data processing units.",
-    image: null,
-    imageAlt: "",
   },
 ];
 
@@ -107,6 +112,15 @@ export default function InnovationLabPage() {
                 key={exp.title}
                 className="bg-surface-container-lowest p-6 rounded-xl transition-transform duration-300 hover:scale-[1.02]"
               >
+                <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-lg">
+                  <Image
+                    src={exp.image}
+                    alt={exp.imageAlt}
+                    fill
+                    sizes="(max-width: 768px) 90vw, 672px"
+                    className="object-cover"
+                  />
+                </div>
                 <div className="flex justify-between items-start mb-4">
                   <span className={`px-3 py-1 ${exp.statusClass} text-[10px] font-bold uppercase tracking-wider rounded-full`}>
                     {exp.status}
