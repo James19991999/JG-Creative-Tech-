@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Button } from "@/components/ui/Button";
 import { FeatureCard } from "@/components/ui/FeatureCard";
-import { HeroVideo } from "@/components/HeroVideo";
+import { HeroShowreel } from "@/components/HeroShowreel";
 import { CountUp } from "@/components/CountUp";
 import { initials } from "@/lib/initials";
 import { portfolioProjects } from "@/lib/portfolio";
@@ -54,11 +54,7 @@ export default async function HomePage({ params }: Props) {
       <main id="main-content">
         {/* Hero Section — full-bleed video, content overlaid */}
         <section className="relative min-h-[100dvh] md:min-h-screen flex items-end md:items-center overflow-hidden">
-          <HeroVideo
-            mp4Src="/videos/hero-showcase.mp4"
-            webmSrc="/videos/hero-showcase.webm"
-            poster="/videos/hero-poster.webp"
-          />
+          <HeroShowreel />
           <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-8 pb-10 pt-28 md:py-0 w-full">
             <div className="max-w-2xl">
               <span
