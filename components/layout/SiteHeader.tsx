@@ -26,8 +26,18 @@ type SiteHeaderProps = {
  */
 export function SiteHeader({ activeHref, className = "" }: SiteHeaderProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // Transparent at the very top of the page; frosted once the page scrolls,
+  // so the links stay readable over the content beneath.
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const t = useTranslations("nav");
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Close drawer on route change
   useEffect(() => {
@@ -55,7 +65,11 @@ export function SiteHeader({ activeHref, className = "" }: SiteHeaderProps) {
   return (
     <>
       <header
-        className={`fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md glass-nav ${className}`}
+        className={`fixed top-0 w-full z-50 transition-[background-color,backdrop-filter,box-shadow] duration-300 ${
+          scrolled
+            ? "bg-surface/80 backdrop-blur-md glass-nav"
+            : "bg-transparent"
+        } ${!scrolled && pathname === "/" ? "nav-on-dark" : ""} ${className}`}
       >
         <nav
           aria-label={t("primaryLandmark")}

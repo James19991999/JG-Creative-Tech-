@@ -207,6 +207,17 @@ body {
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
   }
+  /* Transparent header sitting over the dark home-page video: light links */
+  .nav-on-dark nav a:not(.gradient-primary),
+  .nav-on-dark nav button {
+    color: #fff;
+  }
+  .nav-on-dark nav button kbd {
+    color: rgb(var(--color-on-surface-variant));
+  }
+  .nav-on-dark nav a[aria-current="page"] {
+    border-color: #fff;
+  }
   .gradient-primary {
     background: linear-gradient(
       135deg,
