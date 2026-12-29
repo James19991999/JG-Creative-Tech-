@@ -8,7 +8,7 @@ cover: "/images/blog/dispatch.webp"
 coverAlt: "Illustration of a live fleet-tracking route between two stops"
 ---
 
-Sammy Dylax Logistics is a Nairobi-to-Mombasa fleet operation that
+Sammy Dylax Logistics is a regional fleet operation that
 scaled the way most good businesses do: gradually, then all at once.
 For a while, shared spreadsheets and WhatsApp groups were enough to
 coordinate drivers and dispatch. Then the fleet grew past what that

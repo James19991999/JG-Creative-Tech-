@@ -37,33 +37,35 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
   },
   title: {
-    default: "JG Creative Tech Solution | Digital Infrastructure for Kenyan SMEs",
+    default: "SME Web Development & Digital Strategy | JG Creative Tech Solution",
     template: "%s | JG Creative Tech",
   },
   description:
-    "JG Creative Tech engineers premium digital infrastructure, web development, editorial design, and growth strategy for ambitious Kenyan and East African SMEs.",
+    "JG Creative Tech Solution builds fast, reliable websites, client portals and digital strategy for small and medium-sized businesses. Book a free consultation.",
   keywords: [
     "JG Creative Tech",
-    "Kenyan SME digital infrastructure",
-    "web development Nairobi",
-    "digital strategy Kenya",
-    "UI UX design Kenya",
+    "web development for small business",
+    "SME digital strategy",
+    "website design for SMEs",
+    "UI UX design",
+    "client portal development",
+    "SEO for small business",
   ],
   authors: [{ name: "JG Creative Tech Solution" }],
   openGraph: {
     type: "website",
-    locale: "en_KE",
+    locale: "en_US",
     url: siteUrl,
     siteName: "JG Creative Tech",
-    title: "JG Creative Tech Solution | Digital Infrastructure for Kenyan SMEs",
+    title: "SME Web Development & Digital Strategy | JG Creative Tech Solution",
     description:
-      "Premium digital infrastructure, web development, and growth strategy for Kenyan SMEs.",
+      "Web development, digital strategy, and design for small and medium-sized businesses.",
   },
   twitter: {
     card: "summary_large_image",
     title: "JG Creative Tech Solution",
     description:
-      "Premium digital infrastructure, web development, and growth strategy for Kenyan SMEs.",
+      "Web development, digital strategy, and design for small and medium-sized businesses.",
   },
   robots: {
     index: true,

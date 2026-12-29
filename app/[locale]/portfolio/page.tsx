@@ -12,7 +12,7 @@ import { portfolioProjects } from "@/lib/portfolio";
 const baseMetadata: Metadata = {
   title: "Portfolio",
   description:
-    "A curated anthology of digital ecosystems, institutional infrastructure, and high-performance brand environments engineered for the Kenyan SME frontier.",
+    "Selected websites, systems and brand work we have built for small and medium-sized businesses.",
   
 };
 
@@ -41,12 +41,11 @@ export default async function PortfolioPage({ params }: { params: Promise<{ loca
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-12">
             <div className="max-w-2xl">
               <h1 className="font-headline text-5xl md:text-7xl text-ink leading-[1.1] mb-8 italic">
-                The Archive of Excellence
+                Selected Work
               </h1>
               <p className="font-body text-on-surface-variant text-lg leading-relaxed max-w-xl">
-                A curated anthology of digital ecosystems, institutional
-                infrastructure, and high-performance brand environments
-                engineered for the Kenyan SME frontier.
+                Selected websites, systems and brand work we have built for
+                small and medium-sized businesses.
               </p>
             </div>
             <div className="flex gap-4">
@@ -137,7 +136,7 @@ export default async function PortfolioPage({ params }: { params: Promise<{ loca
                       Edge-First Performance
                     </span>
                     <span className="font-body text-sm text-on-surface-variant">
-                      Sub-second load times globally via Vercel Edge &amp;
+                      Fast load times for visitors in any location via Vercel Edge &amp;
                       Cloudflare Workers.
                     </span>
                   </div>

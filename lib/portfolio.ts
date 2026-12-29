@@ -79,7 +79,7 @@ export const portfolioProjects: PortfolioProject[] = [
     challenge:
       "Remote-first companies spread across cities and time zones tend to keep their health signals, runway, schedules and compliance evidence in separate tools, so no one has a single, trustworthy picture of the company.",
     approach:
-      "OrbitOS combines an executive dashboard with a Company Health Index, sprint and runway tracking, time-zone scheduling with an overlap finder, team-culture tools, and SOC 2, GDPR, ISO 27001 and HIPAA control tracking in one workspace. It is built for Kenya and beyond, with M-Pesa and card payments, KRA eTIMS e-invoicing, and English, Kiswahili and French.",
+      "OrbitOS combines an executive dashboard with a Company Health Index, sprint and runway tracking, time-zone scheduling with an overlap finder, team-culture tools, and SOC 2, GDPR, ISO 27001 and HIPAA control tracking in one workspace. It supports M-Pesa and card payments, local e-invoicing, and English, Kiswahili and French.",
     outcome:
       "Teams get one place to run sprints and runway, schedule across time zones, keep culture rituals going and stay audit-ready, with PDF and CSV reports and scheduled email digests. Plans range from small teams getting organized to regulated, multi-entity organizations.",
     stats: [

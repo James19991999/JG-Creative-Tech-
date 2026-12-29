@@ -4,19 +4,56 @@ import { BookingForm } from "@/components/BookingForm";
 
 describe("BookingForm", () => {
   beforeEach(() => {
+    // Freeze only Date: Tuesday 29 December 2026. The first bookable day is
+    // Wednesday 30 December.
+    jest.useFakeTimers({
+      doNotFake: [
+        "setTimeout", "clearTimeout", "setInterval", "clearInterval",
+        "setImmediate", "clearImmediate", "nextTick", "queueMicrotask",
+        "requestAnimationFrame", "cancelAnimationFrame",
+        "requestIdleCallback", "cancelIdleCallback", "performance",
+      ],
+    });
+    jest.setSystemTime(new Date(2026, 11, 29, 10, 0, 0));
     global.fetch = jest.fn();
     sessionStorage.clear();
   });
 
   afterEach(() => {
+    jest.useRealTimers();
     jest.resetAllMocks();
   });
 
-  it("renders the calendar grid with day 13 selected by default", () => {
+  it("shows the current month with the next weekday selected by default", () => {
     render(<BookingForm />);
 
-    const day13 = screen.getByRole("button", { name: "13" });
-    expect(day13).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("heading", { name: "December 2026" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "December 30, 2026" })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
+  });
+
+  it("does not offer past days, today or weekends", () => {
+    render(<BookingForm />);
+
+    expect(screen.queryByRole("button", { name: "December 29, 2026" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "December 13, 2026" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "December 31, 2026" })).toBeInTheDocument();
+  });
+
+  it("moves between months and cannot go before the current month", async () => {
+    const user = userEvent.setup();
+    render(<BookingForm />);
+
+    const prev = screen.getByRole("button", { name: "Previous month" });
+    expect(prev).toBeDisabled();
+
+    await user.click(screen.getByRole("button", { name: "Next month" }));
+    expect(screen.getByRole("heading", { name: "January 2027" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "January 2, 2027" })).not.toBeInTheDocument(); // Saturday
+    expect(screen.getByRole("button", { name: "January 4, 2027" })).toBeInTheDocument();
+    expect(prev).toBeEnabled();
   });
 
   it("renders available time slots", () => {
@@ -30,11 +67,14 @@ describe("BookingForm", () => {
     const user = userEvent.setup();
     render(<BookingForm />);
 
-    const day20 = screen.getByRole("button", { name: "20" });
-    await user.click(day20);
+    const dec31 = screen.getByRole("button", { name: "December 31, 2026" });
+    await user.click(dec31);
 
-    expect(day20).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("button", { name: "13" })).toHaveAttribute("aria-pressed", "false");
+    expect(dec31).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "December 30, 2026" })).toHaveAttribute(
+      "aria-pressed",
+      "false"
+    );
   });
 
   it("allows selecting a different time slot", async () => {
@@ -71,7 +111,7 @@ describe("BookingForm", () => {
     expect(body.name).toBe("Jane Doe");
     expect(body.email).toBe("jane@example.com");
     expect(body.time).toBe("10:30 AM");
-    expect(body.date).toContain("2026-11-13");
+    expect(body.date).toBe("2026-12-30");
   });
 
   it("shows a success state referencing the selected slot after booking", async () => {

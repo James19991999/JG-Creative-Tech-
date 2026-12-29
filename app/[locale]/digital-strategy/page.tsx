@@ -98,11 +98,11 @@ export default async function DigitalStrategyPage({ params }: { params: Promise<
                   <div className="w-12 h-12 bg-on-tertiary-container rounded-lg flex items-center justify-center text-white">
                     <span className="material-symbols-outlined" aria-hidden="true">query_stats</span>
                   </div>
-                  <div className="font-bold text-ink text-xl">+124% Growth</div>
+                  <div className="font-bold text-ink text-xl">Measured Growth</div>
                 </div>
                 <p className="text-on-surface-variant text-sm">
-                  Average digital ROI for Kenyan SMEs following our
-                  Strategic Framework.
+                  We set clear targets for each project and report
+                  progress against them.
                 </p>
               </div>
             </div>
@@ -121,8 +121,8 @@ export default async function DigitalStrategyPage({ params }: { params: Promise<
                   </h2>
                 </div>
                 <p className="text-on-surface-variant text-lg">
-                  Our proprietary 3-step process designed to elevate local
-                  businesses to a global visual and operational standard.
+                  A simple 3-step process that helps small and medium-sized
+                  businesses improve how they look, operate and get found online.
                 </p>
               </div>
             </div>
@@ -289,12 +289,12 @@ export default async function DigitalStrategyPage({ params }: { params: Promise<
         <section className="py-24 px-6 md:px-8">
           <div className="max-w-5xl mx-auto bg-surface-container-low rounded-3xl p-16 text-center">
             <h2 className="font-newsreader text-4xl md:text-5xl text-ink mb-8">
-              Ready to dominate your <br />
-              digital landscape?
+              Ready to plan your <br />
+              next step online?
             </h2>
             <p className="text-on-surface-variant text-lg mb-12 max-w-xl mx-auto">
-              Join the leading Kenyan SMEs who have transformed their
-              digital trajectory with JG Creative Tech.
+              Talk to us about your goals and we will suggest a practical,
+              step-by-step plan.
             </p>
             <div className="flex flex-col md:flex-row items-center justify-center gap-4">
               <Button href="/schedule-consultation" size="lg">

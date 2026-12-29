@@ -54,7 +54,7 @@ const principles = [
 const stack = [
   { name: "Next.js", label: "Frontend Engine" },
   { name: "Go/Rust", label: "Logic & Performance" },
-  { name: "AWS/GCP", label: "Global Cloud" },
+  { name: "AWS/GCP", label: "Cloud Hosting" },
   { name: "Postgres", label: "Relational Truth" },
 ];
 

@@ -22,14 +22,14 @@ const staticPages: SearchItem[] = [
   {
     title: "Home",
     description:
-      "We engineer the digital infrastructure that turns Kenyan resilience into global reach - built to scale, designed to last.",
+      "We build websites, systems and digital strategy that help small and medium-sized businesses grow steadily - reliable, fast and made to last.",
     category: "Pages",
     url: "/",
   },
   {
     title: "About Us",
     description:
-      "The Digital Architect philosophy: how JG Creative Tech builds resilient, editorial-grade digital infrastructure for Kenyan SMEs.",
+      "The Digital Architect philosophy: how JG Creative Tech builds dependable, well-designed digital infrastructure for small and medium-sized businesses.",
     category: "Pages",
     url: "/about",
   },
@@ -50,7 +50,7 @@ const staticPages: SearchItem[] = [
   {
     title: "Portfolio",
     description:
-      "A curated anthology of digital ecosystems, institutional infrastructure, and high-performance brand environments engineered for the Kenyan SME frontier.",
+      "Selected websites, systems and brand work we have built for small and medium-sized businesses.",
     category: "Pages",
     url: "/portfolio",
   },
@@ -71,14 +71,14 @@ const staticPages: SearchItem[] = [
   {
     title: "Innovation Lab",
     description:
-      "Experimental tech designed to scale the Kenyan digital economy through intentional infrastructure and agile R&D.",
+      "Experimental tools and prototypes that help small and medium-sized businesses work smarter.",
     category: "Pages",
     url: "/innovation-lab",
   },
   {
     title: "Insights",
     description:
-      "Practical thinking on digital infrastructure, engineering decisions, and what actually holds up when a Kenyan SME's website has to work under real load.",
+      "Practical thinking on digital infrastructure, engineering decisions, and what actually holds up when a small business's website has to work under real load.",
     category: "Pages",
     url: "/blog",
   },
@@ -106,7 +106,7 @@ const staticPages: SearchItem[] = [
   {
     title: "Privacy Policy",
     description:
-      "Protecting the digital foundations of Kenyan innovation. How JG Creative Tech Solution collects, uses, and protects your personal data under DPA 2019.",
+      "How JG Creative Tech Solution collects, uses, and protects your personal data, and the rights you have over it.",
     category: "Legal",
     url: "/legal/privacy",
   },

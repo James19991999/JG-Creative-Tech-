@@ -62,9 +62,9 @@ export default async function ScheduleConsultationPage({ params }: { params: Pro
             </h1>
           </div>
           <p className="text-on-surface-variant text-lg max-w-2xl leading-relaxed">
-            Choose a date and time that fits your infrastructure roadmap.
-            Our architects are ready to translate your vision into a
-            scalable digital blueprint.
+            Choose a weekday and time that suits you. We will review your
+            goals and suggest a practical plan for your website, systems
+            or digital strategy.
           </p>
         </header>
 
@@ -94,9 +94,9 @@ export default async function ScheduleConsultationPage({ params }: { params: Pro
             </h2>
             <p className="text-on-surface-variant leading-relaxed">
               At JG Creative Tech, we don&apos;t just build software. We
-              engineer the digital bone structure that allows Kenyan SMEs
-              to scale beyond borders. Our consultations are the first
-              step in creating that resilient foundation.
+              help small and medium-sized businesses put dependable
+              systems in place so they can grow with confidence. A
+              consultation is the first step.
             </p>
             <div className="flex gap-8">
               <div>
@@ -120,8 +120,8 @@ export default async function ScheduleConsultationPage({ params }: { params: Pro
       <footer className="w-full py-16 px-8 mt-24 bg-primary text-on-primary-container">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center w-full max-w-screen-2xl mx-auto">
           <p className="font-manrope text-sm uppercase tracking-widest">
-            © 2026 JG Creative Tech Solution. Crafted in Nairobi for the
-            Global Stage.
+            © 2026–2027 JG Creative Tech Solution. Remote-first, working with
+            SMEs in any time zone.
           </p>
           <div className="flex flex-wrap gap-8 justify-start md:justify-end">
             <a className="font-manrope text-sm uppercase tracking-widest hover:text-white transition-colors" href="/get-started/discovery">

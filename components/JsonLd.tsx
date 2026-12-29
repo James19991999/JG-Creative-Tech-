@@ -14,13 +14,14 @@ export function JsonLd() {
     url: siteConfig.url,
     description: siteConfig.description,
     email: siteConfig.contact.email,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Nairobi",
-      addressRegion: "Nairobi County",
-      addressCountry: "KE",
-      streetAddress: siteConfig.contact.address,
-    },
+    knowsAbout: [
+      "Web development",
+      "Digital strategy",
+      "UI/UX design",
+      "SEO",
+      "Client portals",
+    ],
+    audience: { "@type": "Audience", audienceType: "Small and medium-sized businesses" },
     sameAs: [],
   };
 

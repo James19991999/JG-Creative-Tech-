@@ -1,5 +1,5 @@
 ---
-title: "Why Kenyan SMEs Need Real Infrastructure, Not Just a Website"
+title: "Why SMEs Need Real Digital Infrastructure, Not Just a Website"
 description: "A website that looks good in a pitch deck and a system that survives your busiest week are two different projects. Here's how to tell which one you're actually buying."
 date: "2026-02-14"
 author: "JG Creative Tech Solution"
@@ -8,7 +8,7 @@ cover: "/images/blog/infrastructure.webp"
 coverAlt: "Illustration of a web page connected to a database, cloud and security layer"
 ---
 
-Most small business owners in Nairobi have been sold a website at some
+Most small business owners have been sold a website at some
 point. Fewer have been sold infrastructure. The two get bundled
 together so often that the difference is easy to miss — until the
 business grows past what the website was ever built to handle.

@@ -1,19 +1,31 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { BOOKING_TIME_SLOTS } from "@/lib/validate-booking";
+import {
+  BOOKING_MAX_DAYS_AHEAD,
+  buildMonthGrid,
+  firstBookableDate,
+  parseIsoDate,
+  toIsoDate,
+} from "@/lib/booking-calendar";
 import { useFunnelStorage } from "@/lib/use-funnel-storage";
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
 
 const weekdayLabels = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
-// Static calendar grid matching the original Stitch markup (a fixed
-// "November 2024"-style month grid with day 13 pre-selected). The
-// surrounding days from the previous month are rendered dim and
-// non-interactive, exactly as in the source.
-const leadingDimDays = [27, 28, 29, 30, 31];
-const monthDays = Array.from({ length: 30 }, (_, i) => i + 1);
+const MONTH_NAMES = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+type DateParts = { year: number; monthIndex: number; day: number };
+
+function formatLongDate(iso: string): string {
+  const p = parseIsoDate(iso);
+  return p ? `${MONTH_NAMES[p.monthIndex]} ${p.day}, ${p.year}` : "";
+}
 
 /**
  * Schedule Consultation form (Step 2 of 2, following Project Discovery).
@@ -23,11 +35,55 @@ const monthDays = Array.from({ length: 30 }, (_, i) => i + 1);
  */
 export function BookingForm() {
   const { data: funnelData, clearData } = useFunnelStorage();
-  const [selectedDay, setSelectedDay] = useState(13);
+  // "today" is read in the browser after mount so the page can stay
+  // statically generated without baking in the build date.
+  const [today, setToday] = useState<DateParts | null>(null);
+  const [view, setView] = useState<{ year: number; monthIndex: number } | null>(null);
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [selectedTime, setSelectedTime] = useState<string>("10:30 AM");
   const [state, setState] = useState<SubmitState>("idle");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const now = new Date();
+    const current = {
+      year: now.getFullYear(),
+      monthIndex: now.getMonth(),
+      day: now.getDate(),
+    };
+    const first = firstBookableDate(current);
+    setToday(current);
+    setView({ year: first.year, monthIndex: first.monthIndex });
+    setSelectedDate(toIsoDate(first.year, first.monthIndex, first.day));
+  }, []);
+
+  const grid = useMemo(
+    () => (today && view ? buildMonthGrid(view.year, view.monthIndex, today) : []),
+    [today, view]
+  );
+
+  const canGoPrev = Boolean(
+    today && view && (view.year > today.year || view.monthIndex > today.monthIndex)
+  );
+  const canGoNext = useMemo(() => {
+    if (!today || !view) return false;
+    const limit = new Date(
+      Date.UTC(today.year, today.monthIndex, today.day + BOOKING_MAX_DAYS_AHEAD)
+    );
+    return (
+      view.year < limit.getUTCFullYear() ||
+      (view.year === limit.getUTCFullYear() && view.monthIndex < limit.getUTCMonth())
+    );
+  }, [today, view]);
+
+  function shiftMonth(delta: number) {
+    setView((current) => {
+      if (!current) return current;
+      const d = new Date(Date.UTC(current.year, current.monthIndex + delta, 1));
+      return { year: d.getUTCFullYear(), monthIndex: d.getUTCMonth() };
+    });
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,10 +92,17 @@ export function BookingForm() {
     setFieldErrors({});
 
     const form = event.currentTarget;
+
+    if (!selectedDate) {
+      setState("error");
+      setFieldErrors({ date: "Choose a date." });
+      return;
+    }
+
     const data = {
       name: (form.elements.namedItem("fullName") as HTMLInputElement).value,
       email: (form.elements.namedItem("email") as HTMLInputElement).value,
-      date: `2026-11-${String(selectedDay).padStart(2, "0")}`,
+      date: selectedDate,
       time: selectedTime,
       ...funnelData,
     };
@@ -85,8 +148,8 @@ export function BookingForm() {
           Appointment requested.
         </h2>
         <p className="text-on-surface-variant text-sm mb-6">
-          We&apos;ll confirm your November {selectedDay} session at{" "}
-          {selectedTime} by email shortly with a calendar invite.
+          We&apos;ll confirm your session on {selectedDate ? formatLongDate(selectedDate) : "the chosen date"} at{" "}
+          {selectedTime} (GMT+3) by email shortly with a calendar invite.
         </p>
         <a href="/" className="text-sm font-bold text-secondary hover:text-ink transition-colors">
           ← Back to home
@@ -112,12 +175,16 @@ export function BookingForm() {
               {/* Date Picker */}
               <div className="p-8 bg-surface-container-lowest">
                 <div className="flex items-center justify-between mb-8">
-                  <h2 className="font-newsreader text-xl text-ink">November 2026</h2>
+                  <h2 className="font-newsreader text-xl text-ink" aria-live="polite">
+                    {view ? `${MONTH_NAMES[view.monthIndex]} ${view.year}` : "\u00a0"}
+                  </h2>
                   <div className="flex gap-2">
                     <button
                       type="button"
                       aria-label="Previous month"
-                      className="p-2 hover:bg-surface-container rounded-full transition-colors"
+                      onClick={() => shiftMonth(-1)}
+                      disabled={!canGoPrev}
+                      className="p-2 hover:bg-surface-container rounded-full transition-colors disabled:opacity-30 disabled:hover:bg-transparent"
                     >
                       <span className="material-symbols-outlined" aria-hidden="true">
                         chevron_left
@@ -126,7 +193,9 @@ export function BookingForm() {
                     <button
                       type="button"
                       aria-label="Next month"
-                      className="p-2 hover:bg-surface-container rounded-full transition-colors"
+                      onClick={() => shiftMonth(1)}
+                      disabled={!canGoNext}
+                      className="p-2 hover:bg-surface-container rounded-full transition-colors disabled:opacity-30 disabled:hover:bg-transparent"
                     >
                       <span className="material-symbols-outlined" aria-hidden="true">
                         chevron_right
@@ -143,26 +212,37 @@ export function BookingForm() {
                       {day}
                     </div>
                   ))}
-                  {leadingDimDays.map((day) => (
-                    <div key={`lead-${day}`} className="py-3 text-on-surface-variant/80">
-                      {day}
-                    </div>
-                  ))}
-                  {monthDays.map((day) => {
-                    const isSelected = selectedDay === day;
+                  {grid.map((cell, index) => {
+                    if (cell.day === null || cell.iso === null) {
+                      return <div key={`blank-${index}`} aria-hidden="true" />;
+                    }
+                    const iso = cell.iso;
+                    const isSelected = selectedDate === iso;
+                    if (!cell.bookable) {
+                      return (
+                        <div
+                          key={iso}
+                          aria-disabled="true"
+                          className="py-3 text-on-surface-variant/40"
+                        >
+                          {cell.day}
+                        </div>
+                      );
+                    }
                     return (
                       <button
-                        key={day}
+                        key={iso}
                         type="button"
                         aria-pressed={isSelected}
-                        onClick={() => setSelectedDay(day)}
+                        aria-label={formatLongDate(iso)}
+                        onClick={() => setSelectedDate(iso)}
                         className={
                           isSelected
                             ? "py-3 font-medium bg-primary text-on-primary rounded-lg shadow-lg shadow-primary/20"
                             : "py-3 font-medium hover:bg-surface-container rounded-lg transition-all"
                         }
                       >
-                        {day}
+                        {cell.day}
                       </button>
                     );
                   })}
@@ -173,10 +253,10 @@ export function BookingForm() {
               <div className="p-8 lg:border-l border-outline-variant/15 flex flex-col h-full">
                 <div className="mb-6">
                   <h2 className="font-newsreader text-xl text-ink mb-1">
-                    {selectedDay ? `November ${selectedDay}, 2026` : "Select a date"}
+                    {selectedDate ? formatLongDate(selectedDate) : "Select a date"}
                   </h2>
                   <p className="text-sm text-on-surface-variant font-medium">
-                    {BOOKING_TIME_SLOTS.length} available slots
+                    {BOOKING_TIME_SLOTS.length} available slots · GMT+3
                   </p>
                 </div>
                 <div className="space-y-3 flex-grow overflow-y-auto max-h-[320px] pr-2">
@@ -209,6 +289,9 @@ export function BookingForm() {
                     );
                   })}
                 </div>
+                {fieldErrors.date ? (
+                  <p className="text-error text-xs mt-2">{fieldErrors.date}</p>
+                ) : null}
                 {fieldErrors.time ? (
                   <p className="text-error text-xs mt-2">{fieldErrors.time}</p>
                 ) : null}
@@ -279,8 +362,8 @@ export function BookingForm() {
                 <div>
                   <h3 className="font-bold text-white">30-Minute Session</h3>
                   <p className="text-white/70 text-sm leading-relaxed">
-                    A focused deep dive into your current challenges and
-                    future goals.
+                    A focused conversation about your current challenges and
+                    goals.
                   </p>
                 </div>
               </li>
@@ -295,8 +378,8 @@ export function BookingForm() {
                 <div>
                   <h3 className="font-bold text-white">Senior Architect</h3>
                   <p className="text-white/70 text-sm leading-relaxed">
-                    Consult directly with an industry veteran specializing in
-                    agile infrastructure.
+                    Speak directly with a senior architect who can advise on
+                    websites, systems and digital strategy.
                   </p>
                 </div>
               </li>
@@ -311,8 +394,7 @@ export function BookingForm() {
                 <div>
                   <h3 className="font-bold text-white">Actionable Blueprint</h3>
                   <p className="text-white/70 text-sm leading-relaxed">
-                    Walk away with a preliminary high-level architecture
-                    draft for your project.
+                    Leave with a clear, high-level plan for your project.
                   </p>
                 </div>
               </li>

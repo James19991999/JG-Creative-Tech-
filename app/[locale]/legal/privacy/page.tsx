@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site-config";
 const baseMetadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Protecting the digital foundations of Kenyan innovation. How JG Creative Tech Solution collects, uses, and protects your personal data under DPA 2019.",
+    "How JG Creative Tech Solution collects, uses, and protects your personal data, and the rights you have over it.",
   
 };
 
@@ -143,7 +143,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
               Privacy &amp; Sovereignty
             </span>
             <h1 className="text-5xl md:text-7xl font-newsreader text-ink leading-tight italic">
-              Protecting the digital foundations of Kenyan innovation.
+              Protecting the digital foundations of your business.
             </h1>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
@@ -157,7 +157,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
                 digital sovereignty means that your data is treated with
                 the same precision and care as the high-end
                 infrastructure we build. This policy outlines how we
-                protect your information while delivering world-class
+                protect your information while delivering reliable
                 technical solutions.
               </p>
               <a href="#user-rights" className="flex items-center gap-4 text-secondary font-bold">
@@ -178,7 +178,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
                 </span>
                 <h2 className="text-2xl font-newsreader italic mb-2">Zero-Trust Architecture</h2>
                 <p className="text-sm text-white/70">
-                  We employ industry-leading encryption and access
+                  We employ strong encryption and access
                   controls to ensure your infrastructure remains yours.
                 </p>
               </div>
@@ -258,7 +258,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
 
         {/* User Rights Section */}
         <section className="mb-24 scroll-mt-32" id="user-rights">
-          <h2 className="text-4xl font-newsreader mb-12">Global Rights, Local Presence.</h2>
+          <h2 className="text-4xl font-newsreader mb-12">Your Rights Over Your Data.</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-outline-variant/20 rounded-2xl overflow-hidden">
             {rights.map((right, index) => (
               <div
@@ -291,7 +291,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
               <p className="text-sm text-on-secondary-container">
                 JG Creative Tech HQ
                 <br />
-                {siteConfig.contact.address}
+                {siteConfig.contact.registeredAddress}
               </p>
             </div>
             <div className="bg-tertiary-fixed p-8 rounded-3xl flex-1">
@@ -310,7 +310,7 @@ export default async function PrivacyPolicyPage({ params }: { params: Promise<{ 
           <div className="flex flex-col gap-2 mb-8 md:mb-0">
             <span className="text-white font-newsreader italic text-xl">JG Creative Tech</span>
             <p className="font-manrope text-xs uppercase tracking-widest text-on-primary-container">
-              © 2026 Digital Architect Agency. All rights reserved.
+              © 2026–2027 JG Creative Tech Solution. All rights reserved.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-8 font-manrope text-xs uppercase tracking-widest">

@@ -69,7 +69,7 @@ export default async function ProjectDiscoveryPage({ params }: { params: Promise
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center w-full max-w-screen-2xl mx-auto">
           <div>
             <p className="font-manrope text-sm uppercase tracking-widest text-on-primary-container">
-              © 2026 JG Creative Tech Solution. Institutional Stability
+              © 2026–2027 JG Creative Tech Solution. Institutional Stability
               through Agile Innovation.
             </p>
           </div>

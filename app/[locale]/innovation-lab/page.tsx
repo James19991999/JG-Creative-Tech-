@@ -8,7 +8,7 @@ import { Logo } from "@/components/Logo";
 const baseMetadata: Metadata = {
   title: "Innovation",
   description:
-    "Experimental tech designed to scale the Kenyan digital economy through intentional infrastructure and agile R&D.",
+    "Experimental tools and prototypes that help small and medium-sized businesses work smarter, built through careful infrastructure and agile R&D.",
   
 };
 
@@ -107,8 +107,9 @@ export default async function InnovationLabPage({ params }: { params: Promise<{ 
               Architecting the Future.
             </h2>
             <p className="font-body text-on-primary/80 text-lg leading-relaxed max-w-md">
-              Experimental Tech designed to scale the Kenyan digital
-              economy through intentional infrastructure and agile R&amp;D.
+              Experimental tools and prototypes that help small and
+              medium-sized businesses work smarter, built through careful
+              infrastructure and agile R&amp;D.
             </p>
           </div>
         </section>
@@ -179,10 +180,8 @@ export default async function InnovationLabPage({ params }: { params: Promise<{ 
               format_quote
             </span>
             <blockquote className="font-newsreader text-2xl italic leading-snug mb-8">
-              &quot;Digital sovereignty is the foundation of the next
-              decade. We aren&apos;t just adopting tech; we are building
-              the digital infrastructure that will anchor Kenya&apos;s
-              economic resurgence.&quot;
+              &quot;Small businesses do not need more tools. They need
+              the right few, built well and easy to run.&quot;
             </blockquote>
             <p className="font-manrope text-xs uppercase tracking-[0.2em] text-on-primary/60">
               JG Innovation Council, 2026

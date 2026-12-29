@@ -1,11 +1,18 @@
 import { validateBookingForm } from "@/lib/validate-booking";
 
+function futureWeekday(): string {
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() + 7);
+  while (d.getUTCDay() === 0 || d.getUTCDay() === 6) d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
 describe("validateBookingForm", () => {
   it("accepts a fully valid booking", () => {
     const result = validateBookingForm({
       name: "Jane Doe",
       email: "jane@example.com",
-      date: "2026-11-13",
+      date: futureWeekday(),
       time: "10:30 AM",
     });
 
@@ -14,7 +21,7 @@ describe("validateBookingForm", () => {
       expect(result.data).toEqual({
         name: "Jane Doe",
         email: "jane@example.com",
-        date: "2026-11-13",
+        date: futureWeekday(),
         time: "10:30 AM",
       });
     }
@@ -38,7 +45,7 @@ describe("validateBookingForm", () => {
     const result = validateBookingForm({
       name: "Jane Doe",
       email: "jane@example.com",
-      date: "2026-11-13",
+      date: futureWeekday(),
       time: "",
     });
 
@@ -52,7 +59,7 @@ describe("validateBookingForm", () => {
     const result = validateBookingForm({
       name: "Jane Doe",
       email: "jane@example.com",
-      date: "2026-11-13",
+      date: futureWeekday(),
       time: "11:45 PM",
     });
 
@@ -66,7 +73,7 @@ describe("validateBookingForm", () => {
     const result = validateBookingForm({
       name: "Jane Doe",
       email: "not-an-email",
-      date: "2026-11-13",
+      date: futureWeekday(),
       time: "10:30 AM",
     });
 
@@ -92,7 +99,7 @@ describe("validateBookingForm", () => {
     const result = validateBookingForm({
       name: "Jane Doe",
       email: "jane@example.com",
-      date: "2026-11-13",
+      date: futureWeekday(),
       time: "10:30 AM",
       goal: "growth",
       businessStage: "scaling",
@@ -111,7 +118,7 @@ describe("validateBookingForm", () => {
     const result = validateBookingForm({
       name: "Jane Doe",
       email: "jane@example.com",
-      date: "2026-11-13",
+      date: futureWeekday(),
       time: "10:30 AM",
       goal: "   ",
     });

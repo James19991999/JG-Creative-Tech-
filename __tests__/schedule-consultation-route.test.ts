@@ -33,9 +33,16 @@ function makeRequest(body: unknown) {
 const validBody = {
   name: "Sam Otieno",
   email: "sam@example.com",
-  date: "2026-09-20",
+  date: futureWeekday(),
   time: "10:30 AM",
 };
+
+function futureWeekday(): string {
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() + 7);
+  while (d.getUTCDay() === 0 || d.getUTCDay() === 6) d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
 
 describe("POST /api/schedule-consultation - email integration", () => {
   beforeEach(() => {

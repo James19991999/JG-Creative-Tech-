@@ -127,8 +127,8 @@ export default async function StrategicContextPage({ params }: { params: Promise
               JG Creative Tech
             </span>
             <p className="font-manrope text-sm text-on-surface-variant max-w-xs">
-              © 2026 JG Creative Tech Solution. Crafted in Nairobi for the
-              Global Stage.
+              © 2026–2027 JG Creative Tech Solution. Remote-first, working with
+              SMEs in any time zone.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-8">

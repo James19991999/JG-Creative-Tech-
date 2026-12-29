@@ -19,13 +19,16 @@ export const siteConfig = {
   name: "JG Creative Tech",
   fullName: "JG Creative Tech Solution",
   description:
-    "Premium digital infrastructure, web development, and growth strategy for Kenyan SMEs.",
+    "Web development, digital strategy, and design for small and medium-sized businesses.",
   url: siteUrl,
   contact: {
     email: "info@jgcreativetechsolution.org",
     legalEmail: "legal@jgcreative.tech",
     dpoEmail: "privacy@jgcreative.tech",
-    address: "Westlands Business District, Nairobi, Kenya",
+    // Shown in the footer and emails. The registered business address is
+    // kept separately for legal documents (privacy policy, receipts).
+    address: "Remote-first studio · Working with SMEs in any time zone",
+    registeredAddress: "Westlands Business District, Nairobi, Kenya",
   },
   /**
    * Where the footer QR code sends phones. Points at the live deployment

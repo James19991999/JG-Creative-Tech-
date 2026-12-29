@@ -42,7 +42,7 @@ describe("getPostBySlug", () => {
     const post = getPostBySlug("infrastructure-vs-websites");
     expect(post).not.toBeNull();
     expect(post?.title).toBe(
-      "Why Kenyan SMEs Need Real Infrastructure, Not Just a Website"
+      "Why SMEs Need Real Digital Infrastructure, Not Just a Website"
     );
     expect(post?.html).toContain("<h2");
     expect(post?.html).toContain("<p>");

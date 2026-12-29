@@ -1,3 +1,5 @@
+import { isBookableIso } from "@/lib/booking-calendar";
+
 export type BookingFormData = {
   name: string;
   email: string;
@@ -54,6 +56,8 @@ export function validateBookingForm(input: unknown): BookingValidationResult {
 
   if (!date) {
     errors.date = "Choose a date.";
+  } else if (!isBookableIso(date)) {
+    errors.date = "Choose a weekday within the next 90 days.";
   }
 
   if (!time || !BOOKING_TIME_SLOTS.includes(time as (typeof BOOKING_TIME_SLOTS)[number])) {

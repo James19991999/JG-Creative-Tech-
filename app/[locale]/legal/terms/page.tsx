@@ -288,7 +288,7 @@ export default async function TermsOfServicePage({ params }: { params: Promise<{
               JG Creative Tech
             </span>
             <p className="font-manrope text-xs uppercase tracking-widest text-on-primary/90">
-              © 2026 JG Creative Tech. Engineered for Excellence.
+              © 2026–2027 JG Creative Tech Solution. All rights reserved.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-8">

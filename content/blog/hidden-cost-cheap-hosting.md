@@ -1,5 +1,5 @@
 ---
-title: "The Hidden Cost of Cheap Hosting for African Businesses"
+title: "The Hidden Cost of Cheap Hosting for Small Businesses"
 description: "Shared hosting looks like the safe budget choice. Here's what it actually costs once your business depends on the site staying up."
 date: "2026-04-10"
 author: "JG Creative Tech Solution"
@@ -38,7 +38,7 @@ regional caching between them and your one server.
 ## The three questions worth asking before you commit
 
 **Where physically is the server, and does it matter for your
-customers?** If your customers are mostly in East Africa, a server
+customers?** If your customers are concentrated in one region, a server
 in a distant region adds real, measurable latency to every page load.
 A CDN (content delivery network) solves this by caching your site
 closer to wherever the visitor actually is — but budget shared

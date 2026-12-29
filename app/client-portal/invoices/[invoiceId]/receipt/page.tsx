@@ -125,7 +125,7 @@ export default function InvoiceReceiptPage() {
                   {siteConfig.fullName}
                 </h1>
                 <p className="text-sm text-on-surface-variant mt-1">
-                  {siteConfig.contact.address}
+                  {siteConfig.contact.registeredAddress}
                 </p>
                 <p className="text-sm text-on-surface-variant">{siteConfig.contact.email}</p>
               </div>

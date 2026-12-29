@@ -73,14 +73,7 @@ export default async function ContactPage({ params }: Props) {
               {siteConfig.contact.email}
             </p>
           </a>
-          <a
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-              siteConfig.contact.address
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-surface-container-low p-5 rounded-xl hover:bg-surface-container-high transition-colors"
-          >
+          <div className="bg-surface-container-low p-5 rounded-xl">
             <div className="bg-secondary dark:bg-secondary-fixed-dim w-10 h-10 rounded-lg flex items-center justify-center mb-4 text-white dark:text-on-secondary-fixed">
               <span className="material-symbols-outlined" aria-hidden="true">
                 location_on
@@ -90,9 +83,9 @@ export default async function ContactPage({ params }: Props) {
               {t("visitUs")}
             </h2>
             <p className="text-[11px] text-on-surface-variant">
-              {t("nairobiKenya")}
+              {t("workingModel")}
             </p>
-          </a>
+          </div>
         </section>
 
         {/* Visual Anchor */}
@@ -107,10 +100,10 @@ export default async function ContactPage({ params }: Props) {
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent" />
           <div className="absolute bottom-4 left-4 text-white">
             <p className="text-[10px] font-bold tracking-widest uppercase mb-1">
-              {t("regionalHub")}
+              {t("availability")}
             </p>
             <h2 className="font-newsreader italic text-lg">
-              {t("eastAfricaHq")}
+              {t("availabilityTitle")}
             </h2>
           </div>
         </div>

@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "JG Creative Tech Solution",
     short_name: "JG Creative Tech",
     description:
-      "Premium digital infrastructure, web development, and growth strategy for Kenyan SMEs.",
+      "Web development, digital strategy, and design for small and medium-sized businesses.",
     start_url: "/",
     display: "standalone",
     background_color: "#2361e7",

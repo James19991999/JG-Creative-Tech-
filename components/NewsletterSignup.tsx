@@ -54,7 +54,7 @@ export function NewsletterSignup() {
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3">
       <p className="text-xs font-manrope text-white/80">
-        Insights on digital infrastructure for Kenyan SMEs, once a month. No
+        Insights on digital infrastructure for small and medium-sized businesses, once a month. No
         spam.
       </p>
       <div className="flex gap-2">

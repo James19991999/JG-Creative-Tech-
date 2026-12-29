@@ -7,6 +7,6 @@ export const alt = "JG Creative Tech Solution";
 export default function Image() {
   return renderOgImage({
     kicker: "DIGITAL INFRASTRUCTURE",
-    title: "Future-ready technology for Kenyan SMEs",
+    title: "Websites and digital strategy for SMEs",
   });
 }
