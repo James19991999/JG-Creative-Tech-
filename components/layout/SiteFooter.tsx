@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { LogoLockup } from "@/components/Logo";
 import { useTranslations } from "next-intl";
 import {
   footerCompanyLinks,
@@ -43,16 +44,8 @@ export function SiteFooter() {
         {/* 1. Brand + newsletter */}
         <div className="grid grid-cols-1 gap-10 py-14 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div className="min-w-0">
-            <div className="flex items-center gap-3 mb-5">
-              <span
-                aria-hidden="true"
-                className="flex h-11 w-11 items-center justify-center rounded-xl bg-white font-newsreader text-xl font-bold text-primary shadow-lg shadow-black/20"
-              >
-                JG
-              </span>
-              <span className="text-2xl font-newsreader font-bold text-white">
-                JG Creative Tech
-              </span>
+            <div className="mb-5">
+              <LogoLockup tone="light" markClassName="h-12 w-12" />
             </div>
             <p className="font-manrope text-sm text-white/85 leading-relaxed mb-6 max-w-md">
               {t("blurb")}

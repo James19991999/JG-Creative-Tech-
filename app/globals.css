@@ -131,6 +131,7 @@
   --color-deep: 18 40 112; /* #122870 - gradient depth */
   --color-on-primary-container: 240 245 255; /* #f0f5ff - >=5:1 on logo blue and primary-container */
 
+  --color-brown: 138 90 43; /* #8a5a2b - brand brown as text; 5.9:1 on white */
   --color-secondary: 0 106 106; /* #006a6a */
   --color-on-secondary: 255 255 255;
   --color-secondary-container: 144 239 239; /* #90efef */
@@ -192,6 +193,7 @@
   --color-deep: 12 28 78; /* #0c1c4e */
   --color-on-primary-container: 235 242 255; /* #ebf2ff */
 
+  --color-brown: 226 178 122; /* #e2b27a - brand brown as text on dark; 8.4:1 */
   --color-secondary: 92 201 201; /* #5cc9c9 - lightened for legibility as text on a dark bg */
   --color-on-secondary: 255 255 255;
   --color-secondary-container: 13 61 61; /* #0d3d3d */

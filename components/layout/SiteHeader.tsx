@@ -8,7 +8,7 @@ import { primaryNavLinks } from "@/lib/site-config";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SearchTriggerButton } from "@/components/SearchTriggerButton";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { Logo } from "@/components/Logo";
+import { Logo, LogoLockup } from "@/components/Logo";
 
 type SiteHeaderProps = {
   activeHref?: string;
@@ -75,13 +75,13 @@ export function SiteHeader({ activeHref, className = "" }: SiteHeaderProps) {
           aria-label={t("primaryLandmark")}
           className="flex justify-between items-center px-6 md:px-8 py-4 max-w-7xl mx-auto"
         >
-          {/* Logo mark - compact "JG" badge instead of the full
-              wordmark, so mobile doesn't have to wrap a long
-              title across multiple lines next to the other header
-              controls. aria-label carries the full name for screen
-              readers since the visible mark alone doesn't convey it. */}
-          <Link href="/" aria-label="JG Creative Tech — Home" className="shrink-0">
-            <Logo className="w-10 h-10 text-lg" />
+          {/* Brand: just the mark below xl (keeps mobile and tablet headers
+              from wrapping next to the other controls), the full
+              "JG Creative Tech Solution" lockup from xl up. aria-label
+              carries the full name for screen readers either way. */}
+          <Link href="/" aria-label="JG Creative Tech Solution — Home" className="shrink-0">
+            <Logo className="w-10 h-10 xl:hidden" />
+            <LogoLockup className="hidden xl:inline-flex" markClassName="w-10 h-10" />
           </Link>
 
           {/* Desktop nav */}

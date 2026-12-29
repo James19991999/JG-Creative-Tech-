@@ -76,6 +76,15 @@ const config: Config = {
         "inverse-primary": "rgb(var(--color-inverse-primary) / <alpha-value>)",
         "surface-tint": "rgb(var(--color-surface-tint) / <alpha-value>)",
 
+        // Brand brown. "brown" is text-safe in both themes (it flips: deep on
+        // light, light caramel on dark). The others are mode-invariant: use
+        // brown-bright for decoration (lines, icons, large shapes), brown-deep
+        // for dark panels/borders, and cream as the warm panel/text colour.
+        brown: "rgb(var(--color-brown) / <alpha-value>)",
+        "brown-bright": "#C98B4B",
+        "brown-deep": "#6B4226",
+        cream: "#F4EBDD",
+
         // Static, mode-invariant tokens (M3 "fixed" family + tertiary)
         "tertiary-fixed-dim": "#ffb59c",
         "tertiary-container": "#611b00",

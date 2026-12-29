@@ -38,7 +38,7 @@ describe("SiteHeader", () => {
   it("renders the logo mark linking to home", () => {
     renderHeader();
 
-    const logoLink = screen.getByRole("link", { name: "JG Creative Tech — Home" });
+    const logoLink = screen.getByRole("link", { name: "JG Creative Tech Solution — Home" });
     expect(logoLink).toHaveAttribute("href", "/");
   });
 

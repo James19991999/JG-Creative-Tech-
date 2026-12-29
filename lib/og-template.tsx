@@ -60,15 +60,18 @@ export function OgTemplate({
 
       {/* Wordmark */}
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-        <div
-          style={{
-            width: 40,
-            height: 40,
-            borderRadius: 12,
-            background: ACCENT,
-            display: "flex",
-          }}
-        />
+        <svg width="44" height="44" viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="jg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#3B82F6" />
+              <stop offset="1" stopColor="#1E3A8A" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#jg)" />
+          <path d="M18 15V36a8 8 0 0 1-8 8" fill="none" stroke="#fff" strokeWidth="6.5" strokeLinecap="round" />
+          <path d="M51.6 24A12.5 12.5 0 1 0 54.5 32H49" fill="none" stroke="#fff" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M39 26.1Q39.8 31.2 44.5 32Q39.8 32.8 39 37.9Q38.2 32.8 33.5 32Q38.2 31.2 39 26.1Z" fill="#C98B4B" />
+        </svg>
         <span
           style={{
             fontSize: 26,
@@ -77,7 +80,7 @@ export function OgTemplate({
             letterSpacing: "-0.02em",
           }}
         >
-          JG Creative Tech
+          JG Creative Tech Solution
         </span>
       </div>
 
