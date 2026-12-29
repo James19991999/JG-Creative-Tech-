@@ -12,6 +12,33 @@
   utilities (text-sm, text-2xl ...) still override font-size.
 */
 /*
+  Self-hosted text fonts (latin subset, variable weight): no request to Google
+  Fonts, so no extra connection before first text paint. font-display: swap
+  shows text at once in the fallback font, then swaps.
+*/
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin-wght-italic.woff2") format("woff2");
+}
+
+/*
   Self-hosted icon font (public/fonts/material-symbols-subset.woff2, built by
   scripts/build-icon-font.py - only the icons the site uses, ~15 KB). Replaces
   the Google Fonts request, whose failure left empty boxes / raw icon names.
@@ -322,7 +349,7 @@ body {
    than a smooth in-place transition. */
 @keyframes page-transition-in {
   from {
-    opacity: 0;
+    opacity: 0.01;
     transform: translateY(8px);
   }
   to {
@@ -337,9 +364,11 @@ body {
 /* Homepage hero entrance - the one orchestrated load moment, applied
    only to the hero headline/subhead via staggered delays, not to
    every section on the page. See app/page.tsx. */
+/* Starts at 0.01, not 0: browsers skip fully transparent content when they
+   pick the Largest Contentful Paint, which left the headline uncounted. */
 @keyframes hero-reveal {
   from {
-    opacity: 0;
+    opacity: 0.01;
     transform: translateY(16px);
   }
   to {
@@ -348,7 +377,7 @@ body {
   }
 }
 .hero-reveal {
-  opacity: 0;
+  opacity: 0.01;
   animation: hero-reveal 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 

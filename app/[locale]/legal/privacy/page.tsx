@@ -1,14 +1,25 @@
+import { setRequestLocale } from "next-intl/server";
+import { localeAlternates } from "@/lib/seo";
 import type { Metadata } from "next";
 import { PrivacyContactForm } from "@/components/PrivacyContactForm";
 import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Privacy Policy",
   description:
     "Protecting the digital foundations of Kenyan innovation. How JG Creative Tech Solution collects, uses, and protects your personal data under DPA 2019.",
-  alternates: { canonical: "/legal/privacy" },
+  
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { ...baseMetadata, alternates: localeAlternates(locale, "/legal/privacy") };
+}
 
 const drawerItems = [
   { href: "#introduction", label: "Introduction", icon: "verified_user" },
@@ -62,7 +73,9 @@ const rights = [
   },
 ];
 
-export default function PrivacyPolicyPage() {
+export default async function PrivacyPolicyPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
     <div className="bg-surface text-on-surface antialiased min-h-screen">
       {/* TopAppBar */}

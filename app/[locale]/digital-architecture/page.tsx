@@ -1,3 +1,5 @@
+import { setRequestLocale } from "next-intl/server";
+import { localeAlternates } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Sidebar, type SidebarItem } from "@/components/layout/Sidebar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -5,12 +7,21 @@ import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { Button } from "@/components/ui/Button";
 import Image from "next/image";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Digital Architecture",
   description:
     "We don't just build software; we engineer digital sovereignty. Frameworks designed to withstand the pressures of scale while maintaining the elegance of high-end craft.",
-  alternates: { canonical: "/digital-architecture" },
+  
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { ...baseMetadata, alternates: localeAlternates(locale, "/digital-architecture") };
+}
 
 const sidebarItems: SidebarItem[] = [
   { label: "Principles", href: "/digital-architecture#principles", icon: "account_tree" },
@@ -65,7 +76,9 @@ const lifecycle = [
   },
 ];
 
-export default function DigitalArchitecturePage() {
+export default async function DigitalArchitecturePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
     <>
       <Sidebar items={sidebarItems} activeHref="/digital-architecture" brandLabel="Architectural Framework" />

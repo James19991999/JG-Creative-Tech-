@@ -1,3 +1,5 @@
+import { setRequestLocale } from "next-intl/server";
+import { localeAlternates } from "@/lib/seo";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -7,14 +9,25 @@ import { Button } from "@/components/ui/Button";
 import { PortfolioFilterGrid } from "@/components/PortfolioFilterGrid";
 import { portfolioProjects } from "@/lib/portfolio";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Portfolio",
   description:
     "A curated anthology of digital ecosystems, institutional infrastructure, and high-performance brand environments engineered for the Kenyan SME frontier.",
-  alternates: { canonical: "/portfolio" },
+  
 };
 
-export default function PortfolioPage() {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { ...baseMetadata, alternates: localeAlternates(locale, "/portfolio") };
+}
+
+export default async function PortfolioPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
     <>
       <SiteHeader activeHref="/portfolio" />

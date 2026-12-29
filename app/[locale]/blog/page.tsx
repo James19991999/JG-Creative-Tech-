@@ -1,3 +1,5 @@
+import { setRequestLocale } from "next-intl/server";
+import { localeAlternates } from "@/lib/seo";
 import Image from "next/image";
 import { safeJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
@@ -8,17 +10,25 @@ import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { getAllPosts } from "@/lib/blog";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Insights",
   description:
     "Practical thinking on digital infrastructure, engineering decisions, and what actually holds up when a Kenyan SME's website has to work under real load.",
-  alternates: { canonical: "/blog" },
-  openGraph: {
+    openGraph: {
     title: "Insights | JG Creative Tech Solution",
     description:
       "Practical thinking on digital infrastructure and what holds up under real load.",
   },
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { ...baseMetadata, alternates: localeAlternates(locale, "/blog") };
+}
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-US", {
@@ -28,7 +38,9 @@ function formatDate(iso: string): string {
   });
 }
 
-export default function BlogIndexPage() {
+export default async function BlogIndexPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const posts = getAllPosts();
 
   return (

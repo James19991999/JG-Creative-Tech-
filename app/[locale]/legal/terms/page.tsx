@@ -1,13 +1,24 @@
+import { setRequestLocale } from "next-intl/server";
+import { localeAlternates } from "@/lib/seo";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Terms of Service",
   description:
     "The terms governing your access to and use of JG Creative Tech's digital infrastructure services, frameworks, and consulting protocols.",
-  alternates: { canonical: "/legal/terms" },
+  
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { ...baseMetadata, alternates: localeAlternates(locale, "/legal/terms") };
+}
 
 const navItems = [
   { href: "#acceptance", label: "1. Acceptance of Terms" },
@@ -18,7 +29,9 @@ const navItems = [
   { href: "#updates", label: "6. Updates to Terms" },
 ];
 
-export default function TermsOfServicePage() {
+export default async function TermsOfServicePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
     <div className="bg-surface text-on-surface font-manrope selection:bg-primary-container selection:text-on-primary-container min-h-screen">
       {/* TopAppBar */}

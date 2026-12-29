@@ -1,7 +1,8 @@
 import Image from "next/image";
+import { localeAlternates } from "@/lib/seo";
 import { safeJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t("metaTitle"),
     description: t("metaDescription"),
-    alternates: { canonical: "/faq" },
+    alternates: localeAlternates(locale, "/faq"),
   };
 }
 
@@ -23,6 +24,7 @@ const QUESTION_KEYS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 
 export default async function FaqPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "faq" });
 
   const items = QUESTION_KEYS.map((n) => ({

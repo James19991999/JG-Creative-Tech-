@@ -1,3 +1,5 @@
+import { setRequestLocale } from "next-intl/server";
+import { localeAlternates } from "@/lib/seo";
 import { safeJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -11,7 +13,7 @@ import { getPortfolioProject, portfolioProjects } from "@/lib/portfolio";
 import { siteConfig } from "@/lib/site-config";
 
 type Props = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 };
 
 export function generateStaticParams() {
@@ -19,14 +21,14 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const project = getPortfolioProject(slug);
   if (!project) return { title: "Project Not Found" };
 
   return {
     title: project.name,
     description: project.summary,
-    alternates: { canonical: `/portfolio/${project.slug}` },
+    alternates: localeAlternates(locale, `/portfolio/${project.slug}`),
     openGraph: {
       title: `${project.name} | JG Creative Tech`,
       description: project.summary,
@@ -67,7 +69,8 @@ function CaseStudyJsonLd({ project }: { project: ReturnType<typeof getPortfolioP
 }
 
 export default async function PortfolioCaseStudyPage({ params }: Props) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
   const project = getPortfolioProject(slug);
 
   if (!project) {

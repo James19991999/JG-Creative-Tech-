@@ -1,17 +1,30 @@
+import { setRequestLocale } from "next-intl/server";
+import { localeAlternates } from "@/lib/seo";
 import type { Metadata } from "next";
 import { CookiePreferences } from "@/components/CookiePreferences";
 import { ClearStorageButton } from "@/components/ClearStorageButton";
 import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Cookie Policy",
   description:
     "How JG Creative Tech Solution uses cookies and tracking technologies to build a seamless, secure, and personalized experience.",
-  alternates: { canonical: "/legal/cookies" },
+  
 };
 
-export default function CookiePolicyPage() {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { ...baseMetadata, alternates: localeAlternates(locale, "/legal/cookies") };
+}
+
+export default async function CookiePolicyPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
     <div className="bg-surface selection:bg-on-primary-container selection:text-white min-h-screen pb-24 md:pb-0">
       {/* TopAppBar */}

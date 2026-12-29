@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { hasLocale } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 import Script from "next/script";
 import "../globals.css";
 import { routing } from "@/i18n/routing";
@@ -81,63 +82,16 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
+  setRequestLocale(locale);
 
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
-        {/*
-          NOTE FOR DEPLOYMENT: This project ships with a <link> tag for
-          Google Fonts instead of next/font/google because the build
-          sandbox used to generate this code has no network access to
-          fonts.googleapis.com. next/font/google fails the build entirely
-          when it can't fetch font CSS at build time, so it's not a safe
-          default here.
-
-          On Vercel (or any environment with normal internet access) you
-          should switch to next/font for the performance, privacy, and
-          zero-layout-shift benefits of self-hosted fonts:
-
-            import { Newsreader, Manrope } from "next/font/google";
-            const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", style: ["normal","italic"], weight: ["200","300","400","500","600","700","800"] });
-            const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", weight: ["200","300","400","500","600","700","800"] });
-
-          Then apply `${newsreader.variable} ${manrope.variable}` to the
-          <html> className and remove the <link> tags below.
-        */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/*
-          Font stylesheets are loaded NON-render-blocking: they start as
-          media="print" (the browser fetches them at low priority without
-          holding back first paint) and the tiny script below flips them to
-          media="all" once loaded. Text paints immediately in the fallback
-          font and swaps (display=swap); the icon font uses display=block
-          with a fixed-size icon box (see globals.css), so icons never flash
-          as words or move the layout. <noscript> keeps it working without JS.
-        */}
-        {/* eslint-disable-next-line @next/next/no-page-custom-font -- see note above */}
-        <link
-          data-font-css
-          rel="stylesheet"
-          media="print"
-          href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&display=swap"
-          suppressHydrationWarning
-        />
+        {/* Text fonts are self-hosted (see globals.css); preload the two used above the fold. */}
+        <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {/* Icon font is self-hosted (see globals.css @font-face); preload so icons are there on first paint. */}
         <link rel="preload" href="/fonts/material-symbols-subset.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){var l=document.querySelectorAll('link[data-font-css]');for(var i=0;i<l.length;i++){(function(k){if(k.sheet){k.media='all'}else{k.addEventListener('load',function(){k.media='all'})}})(l[i])}})()",
-          }}
-        />
-        <noscript>
-          {/* eslint-disable-next-line @next/next/no-page-custom-font -- noscript fallback for the same fonts */}
-          <link
-            rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&display=swap"
-          />
-</noscript>
         <JsonLd />
         <Script
           id="theme-init"

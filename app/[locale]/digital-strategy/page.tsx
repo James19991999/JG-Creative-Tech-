@@ -1,3 +1,5 @@
+import { setRequestLocale } from "next-intl/server";
+import { localeAlternates } from "@/lib/seo";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -5,12 +7,21 @@ import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { Button } from "@/components/ui/Button";
 import Image from "next/image";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Digital Strategy",
   description:
     "We don't just build tools; we design the roadmap for your digital dominance. Engineering institutional stability through intentional digital craftsmanship.",
-  alternates: { canonical: "/digital-strategy" },
+  
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { ...baseMetadata, alternates: localeAlternates(locale, "/digital-strategy") };
+}
 
 const framework = [
   {
@@ -36,7 +47,9 @@ const framework = [
   },
 ];
 
-export default function DigitalStrategyPage() {
+export default async function DigitalStrategyPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
     <>
       <SiteHeader activeHref="/digital-strategy" />

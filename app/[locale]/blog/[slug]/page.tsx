@@ -1,3 +1,5 @@
+import { setRequestLocale } from "next-intl/server";
+import { localeAlternates } from "@/lib/seo";
 import Image from "next/image";
 import { safeJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
@@ -10,7 +12,7 @@ import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { siteConfig } from "@/lib/site-config";
 
 type Props = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 };
 
 export function generateStaticParams() {
@@ -18,14 +20,14 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return { title: "Post Not Found" };
 
   return {
     title: post.title,
     description: post.description,
-    alternates: { canonical: `/blog/${post.slug}` },
+    alternates: localeAlternates(locale, `/blog/${post.slug}`),
     openGraph: {
       title: post.title,
       description: post.description,
@@ -74,7 +76,8 @@ function ArticleJsonLd({ post }: { post: NonNullable<ReturnType<typeof getPostBy
 }
 
 export default async function BlogPostPage({ params }: Props) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
   const post = getPostBySlug(slug);
 
   if (!post) {

@@ -37,14 +37,14 @@ function pickQuality(cut: Cut, w: number, h: number): Quality {
   const slow =
     nav.connection?.saveData === true ||
     /(^|-)2g$|3g/.test(nav.connection?.effectiveType ?? "");
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   // Portrait files are named by width, landscape files by height.
   // object-cover scales the video up to fill, so use the larger need.
   const need =
     cut === "portrait"
       ? Math.max(w, (h * 9) / 16) * dpr
       : Math.max(h, (w * 9) / 16) * dpr;
-  const wanted: Quality = slow ? 480 : need <= 480 ? 480 : need <= 720 ? 720 : 1080;
+  const wanted: Quality = slow ? 480 : need <= 600 ? 480 : need <= 900 ? 720 : 1080;
   const list = QUALITIES[cut];
   return list.includes(wanted) ? wanted : list[list.length - 1];
 }
@@ -55,6 +55,23 @@ export function HeroShowreel() {
   const [cut, setCut] = useState<Cut>("landscape");
   const [quality, setQuality] = useState<Quality>(720);
   const [isPlaying, setIsPlaying] = useState(false);
+  // The still poster paints first (it is the Largest Contentful Paint). The
+  // video file itself is only requested after the page has loaded, so it can
+  // never compete with the page's own scripts, styles and fonts.
+  const [videoReady, setVideoReady] = useState(false);
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const arm = () => {
+      timer = setTimeout(() => setVideoReady(true), 400);
+    };
+    if (document.readyState === "complete") arm();
+    else window.addEventListener("load", arm, { once: true });
+    return () => {
+      window.removeEventListener("load", arm);
+      if (timer) clearTimeout(timer);
+    };
+  }, []);
 
   // Choose the cut and quality; choose again if the window or phone rotates.
   useEffect(() => {
@@ -95,11 +112,14 @@ export function HeroShowreel() {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [cut, quality]);
+  }, [cut, quality, videoReady]);
 
   const togglePlay = () => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video) {
+      setVideoReady(true);
+      return;
+    }
     if (video.paused) {
       video.play().then(() => setIsPlaying(true)).catch(() => {});
     } else {
@@ -112,21 +132,35 @@ export function HeroShowreel() {
 
   return (
     <div ref={wrapRef} className="absolute inset-0 w-full h-full overflow-hidden group">
-      <video
-        // Re-mount when the cut or quality changes so the browser reloads.
-        key={`${cut}-${quality}`}
-        ref={videoRef}
-        poster={`${stem}-poster.webp`}
-        loop
-        muted
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-        className="w-full h-full object-cover"
-      >
-        {quality <= 720 && <source src={`${stem}-${quality}.webm`} type="video/webm" />}
-        <source src={`${stem}-${quality}.mp4`} type="video/mp4" />
-      </video>
+      {/* Still frame, chosen by CSS so the right one is in the first HTML. */}
+      <picture>
+        <source media="(orientation: portrait)" srcSet={`${BASE}-portrait-poster.webp`} />
+        <img
+          src={`${BASE}-landscape-poster.webp`}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+      </picture>
+      {videoReady && (
+        <video
+          // Re-mount when the cut or quality changes so the browser reloads.
+          key={`${cut}-${quality}`}
+          ref={videoRef}
+          poster={`${stem}-poster.webp`}
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          {quality <= 720 && <source src={`${stem}-${quality}.webm`} type="video/webm" />}
+          <source src={`${stem}-${quality}.mp4`} type="video/mp4" />
+        </video>
+      )}
 
       {/* Load-bearing scrim (same as before): keeps the white headline
           readable over any frame, strongest where the text sits. */}

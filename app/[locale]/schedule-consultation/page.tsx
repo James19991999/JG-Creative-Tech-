@@ -1,17 +1,29 @@
+import { setRequestLocale } from "next-intl/server";
+import { localeAlternates } from "@/lib/seo";
 import type { Metadata } from "next";
 import { BookingForm } from "@/components/BookingForm";
 import { Logo } from "@/components/Logo";
 import Image from "next/image";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Select a Consultation Time",
   description:
     "Choose a date and time that fits your infrastructure roadmap. Our architects are ready to translate your vision into a scalable digital blueprint.",
-  alternates: { canonical: "/schedule-consultation" },
-  robots: { index: false, follow: false },
+    robots: { index: false, follow: false },
 };
 
-export default function ScheduleConsultationPage() {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { ...baseMetadata, alternates: localeAlternates(locale, "/schedule-consultation") };
+}
+
+export default async function ScheduleConsultationPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
     <div className="bg-background text-on-surface font-body selection:bg-secondary-container min-h-screen">
       {/* TopAppBar - deliberately minimal (no primary nav) to keep this

@@ -1,14 +1,25 @@
+import { setRequestLocale } from "next-intl/server";
+import { localeAlternates } from "@/lib/seo";
 import type { Metadata } from "next";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import Image from "next/image";
 import { Logo } from "@/components/Logo";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Innovation",
   description:
     "Experimental tech designed to scale the Kenyan digital economy through intentional infrastructure and agile R&D.",
-  alternates: { canonical: "/innovation-lab" },
+  
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { ...baseMetadata, alternates: localeAlternates(locale, "/innovation-lab") };
+}
 
 const experiments = [
   {
@@ -64,7 +75,9 @@ const stack = [
   },
 ];
 
-export default function InnovationLabPage() {
+export default async function InnovationLabPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
     <div className="bg-surface font-body text-on-surface antialiased">
       {/* Top Navigation Bar */}

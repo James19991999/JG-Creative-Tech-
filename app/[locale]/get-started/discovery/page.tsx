@@ -1,16 +1,28 @@
+import { setRequestLocale } from "next-intl/server";
+import { localeAlternates } from "@/lib/seo";
 import type { Metadata } from "next";
 import { DiscoveryForm } from "@/components/DiscoveryForm";
 import { Logo } from "@/components/Logo";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Project Discovery",
   description:
     "Step 1 of 2: Tell us about your vision so we can architect the infrastructure for your success.",
-  alternates: { canonical: "/get-started/discovery" },
-  robots: { index: false, follow: false },
+    robots: { index: false, follow: false },
 };
 
-export default function ProjectDiscoveryPage() {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { ...baseMetadata, alternates: localeAlternates(locale, "/get-started/discovery") };
+}
+
+export default async function ProjectDiscoveryPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
     <div className="bg-surface font-body text-on-surface antialiased min-h-screen relative">
       {/* TopAppBar - Suppressed main nav for focused onboarding journey */}

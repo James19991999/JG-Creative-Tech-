@@ -1,16 +1,28 @@
+import { setRequestLocale } from "next-intl/server";
+import { localeAlternates } from "@/lib/seo";
 import type { Metadata } from "next";
 import { StrategicContextForm } from "@/components/StrategicContextForm";
 import Image from "next/image";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Strategic Context | Discovery Session",
   description:
     "Help us understand the landscape of your digital ecosystem to better architect your solution.",
-  alternates: { canonical: "/strategic-context" },
-  robots: { index: false, follow: false },
+    robots: { index: false, follow: false },
 };
 
-export default function StrategicContextPage() {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { ...baseMetadata, alternates: localeAlternates(locale, "/strategic-context") };
+}
+
+export default async function StrategicContextPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
     <div className="bg-surface font-body text-on-background min-h-screen flex flex-col">
       {/* TopAppBar */}
