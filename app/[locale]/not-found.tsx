@@ -36,7 +36,7 @@ export default function NotFound() {
         </div>
       </main>
 
-      <SiteFooter />
+      <SiteFooter showBanner={false} />
     </>
   );
 }

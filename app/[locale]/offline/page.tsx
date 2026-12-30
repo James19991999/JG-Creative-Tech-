@@ -42,7 +42,7 @@ export default async function OfflinePage({ params }: { params: Promise<{ locale
         </div>
       </main>
 
-      <SiteFooter />
+      <SiteFooter showBanner={false} />
     </>
   );
 }

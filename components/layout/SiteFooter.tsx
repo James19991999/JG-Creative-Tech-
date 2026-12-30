@@ -11,6 +11,7 @@ import { portfolioProjects } from "@/lib/portfolio";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { FooterQrCode } from "@/components/FooterQrCode";
 import { StoreBadges } from "@/components/StoreBadges";
+import { PromoBanner } from "@/components/PromoBanner";
 
 // Products JG Creative Tech runs itself (live apps), from the portfolio data so
 // the footer can never drift from the Portfolio page.
@@ -26,6 +27,7 @@ const iconButtonClass =
 
 /**
  * Site footer, laid out in the conventional order visitors expect:
+ *   0. consultation banner (optional)
  *   1. brand + social | newsletter card
  *   2. Services | Company | Contact | Mobile app
  *   3. legal bar (copyright, tagline, policy links)
@@ -33,7 +35,7 @@ const iconButtonClass =
  * details sit in a semantic <address>, so screen-reader users can jump
  * straight to a section.
  */
-export function SiteFooter() {
+export function SiteFooter({ showBanner = true }: { showBanner?: boolean } = {}) {
   const year = new Date().getFullYear();
   const t = useTranslations("footer");
   const tNav = useTranslations("nav");
@@ -41,6 +43,19 @@ export function SiteFooter() {
   return (
     <footer className="bg-primary-container text-on-primary-container px-6 md:px-12">
       <div className="max-w-7xl mx-auto">
+        {/* 0. 15-second consultation banner, links to the booking page */}
+        {showBanner ? (
+          <div className="pt-14">
+            <Link
+              href="/schedule-consultation"
+              aria-label={t("promoBannerLabel")}
+              className="block overflow-hidden rounded-3xl ring-1 ring-white/20 shadow-2xl shadow-black/30 transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              <PromoBanner />
+            </Link>
+          </div>
+        ) : null}
+
         {/* 1. Brand + newsletter */}
         <div className="grid grid-cols-1 gap-10 py-14 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div className="min-w-0">
