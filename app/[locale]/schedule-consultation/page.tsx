@@ -100,15 +100,15 @@ export default async function ScheduleConsultationPage({ params }: { params: Pro
             </p>
             <div className="flex gap-8">
               <div>
-                <p className="text-4xl font-newsreader text-accent">25+</p>
+                <p className="text-4xl font-newsreader text-accent">10+</p>
                 <p className="text-xs uppercase tracking-widest font-bold text-on-surface-variant">
                   Projects Delivered
                 </p>
               </div>
               <div>
-                <p className="text-4xl font-newsreader text-accent">2+yr</p>
+                <p className="text-4xl font-newsreader text-accent">1+ yr</p>
                 <p className="text-xs uppercase tracking-widest font-bold text-on-surface-variant">
-                  Avg Experience
+                  Experience
                 </p>
               </div>
             </div>
